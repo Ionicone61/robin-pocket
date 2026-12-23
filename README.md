@@ -2,6 +2,10 @@
 
 **A pocket helper for when something goes wrong away from home.** Robin is a small web app you install on your phone. It keeps working with no signal, and it can talk to a [Meshtastic](https://meshtastic.org) radio over Bluetooth.
 
+> [!NOTE]
+> **Robin is a work in progress.** It has been tried by one household with two radios. Things will change, and some will break.
+> Ideas, questions and test results are welcome in [Discussions](../../discussions).
+
 > [!WARNING]
 > **Robin doesn't replace 911.** If someone is hurt and your phone has any signal, call.
 > **SOS over the radio is experimental and may not get through.** Test it with your own people before you count on it.
@@ -22,7 +26,7 @@ Open Robin in Chrome, then ⋮ → **Add to Home screen** → **Install**. Tap *
 ## What you need
 - **Any recent phone** for the cards, checklists, SOS text and GPS tools.
 - **Chrome on Android** for the radio. iPhone browsers can't use Bluetooth this way.
-- **A way to hear an SOS.** A locked phone may not sound the alarm until Robin is opened. Keep Robin on screen while you're listening for one, or turn on your radio's own buzzer in the Meshtastic app.
+- **A way to hear an SOS.** A locked phone may not sound the alarm until Robin is opened. Keep Robin on screen while you're listening for one, or keep the radio with you with its buzzer on (Meshtastic app, External Notification). The buzzer works even when the phone is asleep.
 - **Radios on the same region, preset and private channel.** Set those in the Meshtastic app; Robin never changes radio settings. On a public channel, strangers can read your SOS and check-ins, and Robin warns you.
 - It's made for the **United States**: it uses 911 and US Poison Control.
 

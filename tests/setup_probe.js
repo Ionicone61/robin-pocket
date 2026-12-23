@@ -9,7 +9,7 @@
   window.confirm = () => true;
   async function publicFirst() {
     check("welcome shows", shown("welcome"));
-    check("welcome says the hard parts", /911/.test(T("welcome")) && /may not get through/i.test(T("welcome")) && /locked/i.test(T("welcome")) && /stays on this phone/i.test(T("welcome")) && /United States/.test(T("welcome")), T("welcome"));
+    check("welcome says the hard parts", /911/.test(T("welcome")) && /may not get through/i.test(T("welcome")) && /locked/i.test(T("welcome")) && /work in progress/i.test(T("welcome")) && /stays on this phone/i.test(T("welcome")) && /United States/.test(T("welcome")), T("welcome"));
     check("the SOS button is above the welcome", $("sosHold").getBoundingClientRect().top < $("welcome").getBoundingClientRect().top);
     goTab("ice");
     check("nothing set reads as not set", /Not set/.test(T("iceCards")) && /alert not set/i.test(T("iceCards")), T("iceCards"));
