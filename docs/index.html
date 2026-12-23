@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b111a">
+<link rel="manifest" href="manifest.webmanifest">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2x4hA0Z7ejB2CBLvuQpnWI24bTdKzn2Bu4aX83loOFo='; style-src 'sha256-XON/nHbkgk9hzMMezJJkuX8361JyMsAn+gUzPOXPXok='; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2252%2034%20196%20196%22%3E%3Cg%20transform%3D%22translate%28150%20148%29%20scale%281.05%29%20translate%28-150%20-148%29%22%3E%3Cpath%20d%3D%22M140%2086%20c-12%20-20.0%202%20-40%2010%20-40%20c4%2016.0%204%2028.0%20-10%2040z%22%20fill%3D%22%23ffb703%22%20transform%3D%22rotate%2830%20140%2086%29%22/%3E%3Cpath%20d%3D%22M152%2086%20c-12%20-25.0%202%20-50%2010%20-50%20c4%2020.0%204%2035.0%20-10%2050z%22%20fill%3D%22%23ffb703%22%20transform%3D%22rotate%2842%20152%2086%29%22/%3E%3Cpath%20d%3D%22M166%2086%20c-12%20-20.0%202%20-40%2010%20-40%20c4%2016.0%204%2028.0%20-10%2040z%22%20fill%3D%22%23ffb703%22%20transform%3D%22rotate%2854%20166%2086%29%22/%3E%3Cellipse%20cx%3D%22150%22%20cy%3D%22148%22%20rx%3D%2276%22%20ry%3D%2268%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22226.0%22%20cy%3D%22148.0%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22222.9%22%20cy%3D%22167.2%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22213.9%22%20cy%3D%22184.8%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22199.8%22%20cy%3D%22199.4%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22181.6%22%20cy%3D%22209.9%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22160.8%22%20cy%3D%22215.3%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22139.2%22%20cy%3D%22215.3%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22118.4%22%20cy%3D%22209.9%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22100.2%22%20cy%3D%22199.4%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%2286.1%22%20cy%3D%22184.8%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%2277.1%22%20cy%3D%22167.2%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%2274.0%22%20cy%3D%22148.0%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%2277.1%22%20cy%3D%22128.8%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%2286.1%22%20cy%3D%22111.2%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22100.2%22%20cy%3D%2296.6%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22118.4%22%20cy%3D%2286.1%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22139.2%22%20cy%3D%2280.7%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22160.8%22%20cy%3D%2280.7%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22181.6%22%20cy%3D%2286.1%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22199.8%22%20cy%3D%2296.6%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22213.9%22%20cy%3D%22111.2%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22222.9%22%20cy%3D%22128.8%22%20r%3D%2214%22%20fill%3D%22%23ffb703%22/%3E%3C/g%3E%3Cg%3E%3Cpath%20d%3D%22M140%2086%20c-12%20-20.0%202%20-40%2010%20-40%20c4%2016.0%204%2028.0%20-10%2040z%22%20fill%3D%22%231b2a44%22%20transform%3D%22rotate%2830%20140%2086%29%22/%3E%3Cpath%20d%3D%22M152%2086%20c-12%20-25.0%202%20-50%2010%20-50%20c4%2020.0%204%2035.0%20-10%2050z%22%20fill%3D%22%231b2a44%22%20transform%3D%22rotate%2842%20152%2086%29%22/%3E%3Cpath%20d%3D%22M166%2086%20c-12%20-20.0%202%20-40%2010%20-40%20c4%2016.0%204%2028.0%20-10%2040z%22%20fill%3D%22%231b2a44%22%20transform%3D%22rotate%2854%20166%2086%29%22/%3E%3Cellipse%20cx%3D%22150%22%20cy%3D%22148%22%20rx%3D%2276%22%20ry%3D%2268%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22226.0%22%20cy%3D%22148.0%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22222.9%22%20cy%3D%22167.2%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22213.9%22%20cy%3D%22184.8%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22199.8%22%20cy%3D%22199.4%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22181.6%22%20cy%3D%22209.9%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22160.8%22%20cy%3D%22215.3%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22139.2%22%20cy%3D%22215.3%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22118.4%22%20cy%3D%22209.9%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22100.2%22%20cy%3D%22199.4%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%2286.1%22%20cy%3D%22184.8%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%2277.1%22%20cy%3D%22167.2%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%2274.0%22%20cy%3D%22148.0%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%2277.1%22%20cy%3D%22128.8%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%2286.1%22%20cy%3D%22111.2%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22100.2%22%20cy%3D%2296.6%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22118.4%22%20cy%3D%2286.1%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22139.2%22%20cy%3D%2280.7%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22160.8%22%20cy%3D%2280.7%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22181.6%22%20cy%3D%2286.1%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22199.8%22%20cy%3D%2296.6%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22213.9%22%20cy%3D%22111.2%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3Ccircle%20cx%3D%22222.9%22%20cy%3D%22128.8%22%20r%3D%2214%22%20fill%3D%22%231b2a44%22/%3E%3C/g%3E%3Cellipse%20cx%3D%22150%22%20cy%3D%22156%22%20rx%3D%2258%22%20ry%3D%2246%22%20fill%3D%22%2330496f%22/%3E%3Cellipse%20cx%3D%22112%22%20cy%3D%22176%22%20rx%3D%2211%22%20ry%3D%226%22%20fill%3D%22%23f28b9b%22%20opacity%3D%22.55%22/%3E%3Cellipse%20cx%3D%22188%22%20cy%3D%22176%22%20rx%3D%2211%22%20ry%3D%226%22%20fill%3D%22%23f28b9b%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%22126%22%20cy%3D%22150%22%20r%3D%2219%22%20fill%3D%22%23fff%22%20stroke%3D%22%230b111a%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%22126%22%20cy%3D%22151%22%20r%3D%2212%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22126%22%20cy%3D%22151%22%20r%3D%228%22%20fill%3D%22%230b111a%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22146%22%20r%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22174%22%20cy%3D%22150%22%20r%3D%2219%22%20fill%3D%22%23fff%22%20stroke%3D%22%230b111a%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%22174%22%20cy%3D%22151%22%20r%3D%2212%22%20fill%3D%22%23ffb703%22/%3E%3Ccircle%20cx%3D%22174%22%20cy%3D%22151%22%20r%3D%228%22%20fill%3D%22%230b111a%22/%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22146%22%20r%3D%223.5%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M110%20126%20q16%20-9%2030%20-2%20M190%20126%20q-16%20-9%20-30%20-2%22%20stroke%3D%22%23dbe6f5%22%20stroke-width%3D%226%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M130%20178%20q20%2018%2040%200z%22%20fill%3D%22%235a1a1a%22%20stroke%3D%22%230b111a%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M138%20179%20l3%207%20l3%20-7z%20M156%20179%20l3%207%20l3%20-7z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M144%20164%20l6%207%20l6%20-7z%22%20fill%3D%22%23ffb703%22%20stroke%3D%22%230b111a%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<title>ROBIN // Pocket ICE Field Sidekick</title>
+<style>
+  :root {
+    --bg-dark: #0b111a;
+    --bg-card: #131c2b;
+    --bg-elevated: #1c283d;
+    --robin-red: #e63946;
+    --robin-red-dark: #b91c1c;
+    --signal-gold: #ffb703;
+    --ice-cyan: #38bdf8;
+    --safe-green: #10b981;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-subtle: #26354d;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    padding-top: 112px;
+    padding-bottom: 84px;
+    line-height: 1.45;
+  }
+
+  /* Fixed Top Header & Panic Trigger */
+  .top-shell {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(11, 17, 26, 0.96);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 10px 14px;
+  }
+
+  .brand-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+  }
+
+  .robin-badge {
+    background: var(--robin-red);
+    color: #fff;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    border: 1px solid var(--signal-gold);
+  }
+
+  .sync-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--safe-green);
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    padding: 3px 8px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dot-live {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--safe-green);
+    display: inline-block;
+  }
+
+  .panic-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--robin-red), var(--robin-red-dark));
+    color: #fff;
+    border: 1px solid var(--signal-gold);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(230, 57, 70, 0.35);
+  }
+
+  .panic-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 12px 14px;
+  }
+
+  .tab-view {
+    display: none;
+  }
+
+  .tab-view.active {
+    display: block;
+    animation: fadeIn 0.16s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Section Headings */
+  .sec-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 6px 0 12px;
+  }
+
+  .sec-title {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--signal-gold);
+    font-weight: 800;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--bg-elevated);
+    color: var(--ice-cyan);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .tag.alert {
+    color: #fecaca;
+    background: rgba(230, 57, 70, 0.25);
+    border-color: var(--robin-red);
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .info-box {
+    background: var(--bg-dark);
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .info-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    display: block;
+  }
+
+  .info-val {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  /* Action Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .btn-primary {
+    background: var(--ice-cyan);
+    color: #061320;
+  }
+
+  .btn-gold {
+    background: var(--signal-gold);
+    color: #1a1200;
+  }
+
+  .btn-outline {
+    background: var(--bg-elevated);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .btn-call {
+    background: rgba(16, 185, 129, 0.18);
+    color: #6ee7b7;
+    border: 1px solid var(--safe-green);
+  }
+
+  /* Sitter Toggle Banner */
+  .sitter-bar {
+    background: var(--bg-elevated);
+    border: 1px solid var(--signal-gold);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 26px;
+  }
+
+  .switch input { opacity: 0; width: 0; height: 0; }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #334155;
+    transition: .2s;
+    border-radius: 26px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 20px; width: 20px;
+    left: 3px; bottom: 3px;
+    background-color: white;
+    transition: .2s;
+    border-radius: 50%;
+  }
+
+  input:checked + .slider { background-color: var(--signal-gold); }
+  input:checked + .slider:before { transform: translateX(20px); }
+
+  /* Offline Radar / Waypoint Visualizer */
+  .radar-box {
+    background: radial-gradient(circle at center, #13283c 0%, #09101a 75%);
+    border: 1px solid var(--ice-cyan);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .gps-readout {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85rem;
+    color: var(--ice-cyan);
+    margin: 6px 0;
+  }
+
+  .pin-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    margin-top: 8px;
+    text-align: left;
+  }
+
+  .pin-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+  }
+
+  /* EXIF Scrubber Dropzone */
+  .drop-zone {
+    border: 2px dashed var(--ice-cyan);
+    background: rgba(56, 189, 248, 0.06);
+    border-radius: 12px;
+    padding: 22px 14px;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+
+  .drop-zone:active {
+    background: rgba(56, 189, 248, 0.14);
+  }
+
+  .meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    margin-top: 10px;
+  }
+
+  .meta-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border-subtle);
+    word-break: break-all;
+  }
+
+  .meta-table td:first-child {
+    color: var(--text-muted);
+    width: 38%;
+    font-weight: 600;
+  }
+
+  .preview-img {
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 8px;
+    margin-top: 10px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  /* Bottom Navigation Dock */
+  .bottom-dock {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background: #0e1623;
+    border-top: 1px solid var(--border-subtle);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    z-index: 100;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .nav-item {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .nav-item.active {
+    color: var(--signal-gold);
+    border-top: 3px solid var(--robin-red);
+    background: rgba(230, 57, 70, 0.08);
+  }
+
+  .nav-icon {
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  /* Panic Modal Overlay */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 9, 15, 0.92);
+    z-index: 200;
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .modal-card {
+    background: var(--bg-card);
+    border: 2px solid var(--robin-red);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 500px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+
+  .triage-option {
+    width: 100%;
+    text-align: left;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+    padding: 13px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .step-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--bg-dark);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .step-check input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--safe-green);
+  }
+
+  /* Flashlight Beacon Screen */
+  .beacon-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    color: #000000;
+    z-index: 300;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .beacon-overlay.active {
+    display: flex;
+  }
+
+  .tag.verify { color: var(--signal-gold); border-color: var(--signal-gold); display: inline-block; margin-top: 4px; }
+  .info-box .tag.verify { display: table; }
+  .tag.good { color: #6ee7b7; border-color: var(--safe-green); }
+  .sync-pill.off { color: var(--signal-gold); background: rgba(255, 183, 3, 0.12); border-color: rgba(255, 183, 3, 0.4); }
+  .sync-pill.off .dot-live { background: var(--signal-gold); }
+
+  .blocked { position: fixed; inset: 0; z-index: 400; background: var(--bg-dark); padding: 40px 24px; font-size: 1.1rem; }
+  .blocked a { color: #6ee7b7; font-weight: 800; }
+
+  /* ---- step 1 ---- */
+  .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .robin-badge.face { width: 42px; height: 42px; padding: 0; border: none; background: none; cursor: pointer; display: inline-flex; }
+  .robin-badge.face svg { width: 100%; height: 100%; }
+  .nav-item { font-size: 0.66rem; }
+  .home-hello { display: flex; gap: 12px; align-items: center; margin: 4px 0 14px; }
+  .home-hello svg { width: 66px; height: 66px; flex: none; }
+  .hello-title { display: block; font-size: 1.15rem; }
+  .sos-hold { position: relative; overflow: hidden; width: 100%; padding: 22px 14px; border-radius: 16px; border: 2px solid var(--signal-gold);
+    background: linear-gradient(135deg, var(--robin-red), var(--robin-red-dark)); color: #fff; font-weight: 900; font-size: 1.35rem;
+    letter-spacing: 1px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+  .sos-hold .fill { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.3); transform: scaleX(0); transform-origin: left; }
+  .sos-hold.holding .fill { transform: scaleX(1); transition: transform 3s linear; }
+  .sos-hold .label { position: relative; }
+  .sos-hold small { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0; }
+  .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .big-btn { background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-main); border-radius: 14px; padding: 18px 10px;
+    font-weight: 800; font-size: 1rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .big-btn .ico { font-size: 1.6rem; }
+  .robin-tip { position: fixed; left: 10px; right: 10px; bottom: 84px; z-index: 150; max-width: 520px; margin: 0 auto; display: flex; gap: 10px;
+    align-items: flex-start; background: var(--bg-elevated); border: 1px solid var(--signal-gold); border-radius: 14px; padding: 10px 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); }
+  .robin-tip .tip-face { width: 48px; height: 48px; flex: none; }
+  .robin-tip p { margin: 2px 0 6px; font-size: 0.9rem; }
+  .tip-actions { display: flex; gap: 8px; }
+  .tip-actions button, .mini { background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-main); border-radius: 8px;
+    padding: 6px 10px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+  .sos-overlay { display: none; position: fixed; inset: 0; z-index: 350; background: #2a0508; color: #fff; flex-direction: column; padding: 20px 16px; overflow-y: auto; }
+  .sos-overlay.active { display: flex; }
+  .sos-flash { position: fixed; inset: 0; background: #2a0508; z-index: -1; }
+  .sos-flash.lit { background: #ffffff; }
+  .sos-panel { background: rgba(11, 17, 26, 0.94); border: 2px solid var(--signal-gold); border-radius: 14px; padding: 14px; max-width: 520px; width: 100%; margin: auto; }
+  .sos-panel h2 { margin: 0 0 4px; color: var(--signal-gold); font-size: 1.3rem; }
+  .sos-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-stop { background: #ffffff; color: #000000; font-size: 1.1rem; font-weight: 900; margin-top: 14px; }
+  .nav-overlay { display: none; position: fixed; inset: 0; z-index: 340; background: var(--bg-dark); padding: 20px 16px; flex-direction: column;
+    align-items: center; text-align: center; overflow-y: auto; }
+  .nav-overlay.active { display: flex; }
+  .nav-arrow { width: 200px; height: 200px; margin: 18px auto; transition: transform 0.3s ease-out; }
+  .nav-dist { font-size: 2.4rem; font-weight: 900; }
+  .muted.big { font-size: 1.6rem; font-weight: 800; color: var(--signal-gold); margin: 12px 0; }
+  .nav-select { width: 100%; max-width: 360px; padding: 10px; border-radius: 9px; background: var(--bg-elevated); color: var(--text-main);
+    border: 1px solid var(--border-subtle); font-size: 1rem; }
+  .list-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px; background: var(--bg-dark);
+    border: 1px solid var(--border-subtle); border-radius: 8px; margin-top: 8px; }
+  .list-row .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .list-head { margin-top: 16px; font-size: 0.95rem; }
+  .muted { color: var(--text-muted); font-size: 0.8rem; }
+  .note { font-size: 0.78rem; color: var(--text-muted); margin: 6px 0 0; }
+  .sos-panel .note { color: #e2e8f0; }
+  .sos-panel .sos-reply { color: var(--signal-gold); font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
+  .sos-reply:empty { display: none; }
+  .modal-robin { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; text-align: left; }
+  .modal-robin svg { width: 46px; height: 46px; flex: none; }
+  .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .welcome { border-color: var(--signal-gold); margin-top: 12px; }
+  .welcome ul { margin: 8px 0; padding-left: 20px; line-height: 1.45; }
+  .welcome li { margin-bottom: 6px; }
+  .setup-overlay { align-items: stretch; text-align: left; padding-bottom: 0; }
+  .setup-body { width: 100%; max-width: 560px; margin: 0 auto; }
+  .field { display: block; margin-top: 12px; font-size: 0.85rem; font-weight: 700; }
+  .field input[type=text], .field input[type=tel] { display: block; width: 100%; margin-top: 4px; padding: 12px; border-radius: 9px; background: var(--bg-elevated);
+    color: var(--text-main); border: 1px solid var(--border-subtle); font-size: 1rem; }
+  .field-ok { display: flex; gap: 8px; align-items: center; margin-top: 6px; font-size: 0.8rem; color: var(--signal-gold); }
+  .setup-row { border: 1px solid var(--border-subtle); border-radius: 9px; padding: 4px 12px 12px; margin-top: 10px; }
+  .setup-foot { position: sticky; bottom: 0; background: var(--bg-dark); border-top: 1px solid var(--border-subtle); padding: 8px 0 14px; margin-top: 16px; }
+  @media (prefers-reduced-motion: reduce) { .tab-view.active { animation: none; } .nav-arrow { transition: none; } }
+
+  .hidden { display: none !important; }
+  .radio-card { margin-top: 12px; }
+  .radio-head { display: flex; align-items: center; gap: 10px; }
+  .radio-head .grow { flex: 1; min-width: 0; }
+  .radio-head .small-btn { width: auto; margin-top: 0; }
+  .radio-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--text-muted); flex: none; }
+  .radio-dot.on { background: var(--safe-green); }
+  .radio-dot.connecting { background: var(--signal-gold); }
+  .radio-dot.lost { background: var(--robin-red); }
+  .small-btn { padding: 10px 6px; font-size: 0.82rem; }
+  .small-btn:disabled { opacity: 0.45; }
+  .checkin-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .radio-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .warn-note { color: var(--signal-gold); }
+  .radio-overlay { align-items: stretch; text-align: left; }
+  .radio-overlay > * { max-width: 520px; width: 100%; margin-left: auto; margin-right: auto; }
+  .chat-list { max-height: 38vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); border-radius: 12px; padding: 8px; }
+  .chat-row { background: var(--bg-elevated); border-radius: 10px; padding: 6px 9px; max-width: 85%; align-self: flex-start; }
+  .chat-row.mine { align-self: flex-end; background: #1d3a5c; }
+  .chat-meta { font-size: 0.7rem; color: var(--text-muted); }
+  .chat-text { overflow-wrap: anywhere; }
+  .chat-tick { font-size: 0.7rem; color: var(--ice-cyan); text-align: right; }
+  .chat-send { display: flex; gap: 6px; align-items: center; }
+  .chat-send input { flex: 1; min-width: 0; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-subtle);
+    border-radius: 9px; padding: 11px; font-size: 1rem; margin-top: 8px; }
+  .chat-send .small-btn { width: auto; padding: 11px 16px; }
+  .person { border-bottom: 1px solid var(--border-subtle); padding: 7px 0; }
+  .pick-btn { width: auto; margin-top: 4px; }
+
+  /* former inline styles */
+  .u1 { font-size:0.9rem; display:block; }
+  .u2 { font-size:0.75rem; color:var(--text-muted); }
+  .u3 { margin-top:16px; }
+  .u4 { font-size:0.85rem; color:var(--text-muted); margin:6px 0 0; }
+  .u5 { font-size:0.75rem; color:var(--signal-gold); font-weight:800; letter-spacing:1px; }
+  .u6 { font-size:0.78rem; color:var(--text-muted); }
+  .u7 { margin-top:10px; }
+  .u8 { margin-bottom:4px; }
+  .u9 { color:var(--safe-green); }
+  .u10 { font-size:0.85rem; margin-top:0; color:var(--text-muted); }
+  .u11 { width:100%; color:inherit; font:inherit; }
+  .u12 { font-size:1.8rem; margin-bottom:4px; }
+  .u13 { display:block; font-size:0.95rem; }
+  .u14 { display:flex; justify-content:space-between; align-items:center; }
+  .u15 { color:var(--signal-gold); font-size:0.9rem; }
+  .u16 { text-align:center; }
+  .u17 { font-size:0.83rem; color:var(--text-muted); margin:6px 0 10px; }
+  .u18 { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .u19 { color:var(--signal-gold); font-size:1.05rem; }
+  .u20 { background:none; border:none; color:#fff; font-size:1.6rem; cursor:pointer; }
+  .u21 { margin:0 0 12px; }
+  .u22 { font-size:0.9rem; margin-top:0; }
+  .u23 { color:var(--robin-red); margin-top:0; }
+  .u24 { font-size:1.6rem; margin-bottom:8px; }
+  .u25 { max-width:320px; font-weight:600; }
+  .u26 { max-width:320px; font-size:0.85rem; }
+  .u27 { margin-top:24px; padding:14px 24px; font-size:1rem; font-weight:800; background:#0b111a; color:#fff; border:none; border-radius:10px; cursor:pointer; }
+</style>
+</head>
+<body>
+
+  <div id="scriptBlocked" class="blocked">
+    <strong>Robin's page didn't start.</strong> In an emergency <a href="tel:911">call 911</a>.
+    If this file was just edited, run tools/csp_hash.py on it.
+  </div>
+
+  <svg class="defs" aria-hidden="true"><symbol id="robinFace" viewBox="52 34 196 196"><g transform="translate(150 148) scale(1.05) translate(-150 -148)"><path d="M140 86 c-12 -20.0 2 -40 10 -40 c4 16.0 4 28.0 -10 40z" fill="#ffb703" transform="rotate(30 140 86)"/><path d="M152 86 c-12 -25.0 2 -50 10 -50 c4 20.0 4 35.0 -10 50z" fill="#ffb703" transform="rotate(42 152 86)"/><path d="M166 86 c-12 -20.0 2 -40 10 -40 c4 16.0 4 28.0 -10 40z" fill="#ffb703" transform="rotate(54 166 86)"/><ellipse cx="150" cy="148" rx="76" ry="68" fill="#ffb703"/><circle cx="226.0" cy="148.0" r="14" fill="#ffb703"/><circle cx="222.9" cy="167.2" r="14" fill="#ffb703"/><circle cx="213.9" cy="184.8" r="14" fill="#ffb703"/><circle cx="199.8" cy="199.4" r="14" fill="#ffb703"/><circle cx="181.6" cy="209.9" r="14" fill="#ffb703"/><circle cx="160.8" cy="215.3" r="14" fill="#ffb703"/><circle cx="139.2" cy="215.3" r="14" fill="#ffb703"/><circle cx="118.4" cy="209.9" r="14" fill="#ffb703"/><circle cx="100.2" cy="199.4" r="14" fill="#ffb703"/><circle cx="86.1" cy="184.8" r="14" fill="#ffb703"/><circle cx="77.1" cy="167.2" r="14" fill="#ffb703"/><circle cx="74.0" cy="148.0" r="14" fill="#ffb703"/><circle cx="77.1" cy="128.8" r="14" fill="#ffb703"/><circle cx="86.1" cy="111.2" r="14" fill="#ffb703"/><circle cx="100.2" cy="96.6" r="14" fill="#ffb703"/><circle cx="118.4" cy="86.1" r="14" fill="#ffb703"/><circle cx="139.2" cy="80.7" r="14" fill="#ffb703"/><circle cx="160.8" cy="80.7" r="14" fill="#ffb703"/><circle cx="181.6" cy="86.1" r="14" fill="#ffb703"/><circle cx="199.8" cy="96.6" r="14" fill="#ffb703"/><circle cx="213.9" cy="111.2" r="14" fill="#ffb703"/><circle cx="222.9" cy="128.8" r="14" fill="#ffb703"/></g><g><path d="M140 86 c-12 -20.0 2 -40 10 -40 c4 16.0 4 28.0 -10 40z" fill="#1b2a44" transform="rotate(30 140 86)"/><path d="M152 86 c-12 -25.0 2 -50 10 -50 c4 20.0 4 35.0 -10 50z" fill="#1b2a44" transform="rotate(42 152 86)"/><path d="M166 86 c-12 -20.0 2 -40 10 -40 c4 16.0 4 28.0 -10 40z" fill="#1b2a44" transform="rotate(54 166 86)"/><ellipse cx="150" cy="148" rx="76" ry="68" fill="#1b2a44"/><circle cx="226.0" cy="148.0" r="14" fill="#1b2a44"/><circle cx="222.9" cy="167.2" r="14" fill="#1b2a44"/><circle cx="213.9" cy="184.8" r="14" fill="#1b2a44"/><circle cx="199.8" cy="199.4" r="14" fill="#1b2a44"/><circle cx="181.6" cy="209.9" r="14" fill="#1b2a44"/><circle cx="160.8" cy="215.3" r="14" fill="#1b2a44"/><circle cx="139.2" cy="215.3" r="14" fill="#1b2a44"/><circle cx="118.4" cy="209.9" r="14" fill="#1b2a44"/><circle cx="100.2" cy="199.4" r="14" fill="#1b2a44"/><circle cx="86.1" cy="184.8" r="14" fill="#1b2a44"/><circle cx="77.1" cy="167.2" r="14" fill="#1b2a44"/><circle cx="74.0" cy="148.0" r="14" fill="#1b2a44"/><circle cx="77.1" cy="128.8" r="14" fill="#1b2a44"/><circle cx="86.1" cy="111.2" r="14" fill="#1b2a44"/><circle cx="100.2" cy="96.6" r="14" fill="#1b2a44"/><circle cx="118.4" cy="86.1" r="14" fill="#1b2a44"/><circle cx="139.2" cy="80.7" r="14" fill="#1b2a44"/><circle cx="160.8" cy="80.7" r="14" fill="#1b2a44"/><circle cx="181.6" cy="86.1" r="14" fill="#1b2a44"/><circle cx="199.8" cy="96.6" r="14" fill="#1b2a44"/><circle cx="213.9" cy="111.2" r="14" fill="#1b2a44"/><circle cx="222.9" cy="128.8" r="14" fill="#1b2a44"/></g><ellipse cx="150" cy="156" rx="58" ry="46" fill="#30496f"/><ellipse cx="112" cy="176" rx="11" ry="6" fill="#f28b9b" opacity=".55"/><ellipse cx="188" cy="176" rx="11" ry="6" fill="#f28b9b" opacity=".55"/><circle cx="126" cy="150" r="19" fill="#fff" stroke="#0b111a" stroke-width="3"/><circle cx="126" cy="151" r="12" fill="#ffb703"/><circle cx="126" cy="151" r="8" fill="#0b111a"/><circle cx="130" cy="146" r="3.5" fill="#fff"/><circle cx="174" cy="150" r="19" fill="#fff" stroke="#0b111a" stroke-width="3"/><circle cx="174" cy="151" r="12" fill="#ffb703"/><circle cx="174" cy="151" r="8" fill="#0b111a"/><circle cx="178" cy="146" r="3.5" fill="#fff"/><path d="M110 126 q16 -9 30 -2 M190 126 q-16 -9 -30 -2" stroke="#dbe6f5" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M130 178 q20 18 40 0z" fill="#5a1a1a" stroke="#0b111a" stroke-width="3" stroke-linejoin="round"/><path d="M138 179 l3 7 l3 -7z M156 179 l3 7 l3 -7z" fill="#fff"/><path d="M144 164 l6 7 l6 -7z" fill="#ffb703" stroke="#0b111a" stroke-width="1.5" stroke-linejoin="round"/></symbol></svg>
+
+
+  <!-- FIXED TOP SHELL -->
+  <header class="top-shell">
+    <div class="brand-row">
+      <div class="brand-title">
+        <button class="robin-badge face" id="robinBadge" aria-label="Ask Robin"><svg aria-hidden="true"><use href="#robinFace" width="100%" height="100%"/></svg></button>
+        <span>ROBIN POCKET ICE</span>
+      </div>
+      <div class="sync-pill" id="netPill">
+        <span class="dot-live"></span>
+        <span id="netText">CHECKING</span>
+      </div>
+    </div>
+    <button class="panic-btn" id="panicBtn">
+      <span>&#9888; I NEED HELP RIGHT NOW</span>
+    </button>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== HOME ==================== -->
+    <section id="tab-home" class="tab-view active">
+      <div class="home-hello"><svg aria-hidden="true"><use href="#robinFace" width="100%" height="100%"/></svg><div><strong class="hello-title">Hi, I'm Robin.</strong><span class="muted">I've got you, wherever you are.</span></div></div>
+      <button class="sos-hold" id="sosHold" aria-label="SOS: press and hold for 3 seconds"><span class="fill"></span><span class="label">HOLD FOR SOS<small>Press and hold 3 seconds</small></span></button>
+      <div class="card welcome hidden" id="welcome">
+        <h3 class="card-title">Welcome! Three things first</h3>
+        <ul>
+          <li><strong>Robin doesn't replace 911.</strong> If someone is hurt and your phone has any signal, call.</li>
+          <li><strong>SOS over the radio is experimental</strong> and may not get through. Test it with your own people before you count on it.</li>
+          <li><strong>Everything you type stays on this phone.</strong> There's no account, and nothing is uploaded.</li>
+        </ul>
+        <p class="note">Made for the United States: it uses 911 and US Poison Control.</p>
+        <button class="btn btn-gold" id="welcomeSetup">Set up my details</button>
+        <button class="btn btn-outline" id="welcomeSkip">Not now</button>
+      </div>
+      <div class="card radio-card" id="radioCard">
+        <div class="radio-head"><span class="radio-dot off" id="radioDot"></span><div class="grow"><strong>Radio</strong><div class="muted" id="radioStatus">Not connected</div></div><button class="btn btn-outline small-btn" id="radioConnect">Connect radio</button></div>
+        <p class="note hidden" id="radioErr"></p>
+        <p class="note warn-note hidden" id="radioWarn"></p>
+        <div class="checkin-row" id="radioCheckins"><button class="btn btn-outline small-btn" id="checkin0" disabled>&#128077; I'm OK</button><button class="btn btn-outline small-btn" id="checkin1" disabled>&#127939; On my way</button><button class="btn btn-outline small-btn" id="checkin2" disabled>&#9995; Need help</button></div>
+        <div class="radio-actions" id="radioActions"><button class="btn btn-outline small-btn" id="radioFind">&#128205; Find</button><button class="btn btn-outline small-btn" id="radioOpen">&#128172; Radio &amp; chat</button></div>
+      </div>
+      <div class="home-grid">
+        <button class="big-btn" id="homeHelp"><span class="ico">&#9888;</span>I need help</button>
+        <button class="big-btn" id="homeMark"><span class="ico">&#128205;</span>Mark this spot</button>
+        <button class="big-btn" id="homeBack"><span class="ico">&#129517;</span>Lead me back</button>
+        <button class="big-btn" id="homeFind"><span class="ico">&#128752;</span>Find me</button>
+      </div>
+      <button class="btn btn-outline" id="homeTools">More tools &#9662; <span class="muted">Dashboard &middot; Tracks &middot; Photo cleaner</span></button>
+    </section>
+
+    <!-- ==================== TAB 1: ICE CARDS ==================== -->
+    <section id="tab-ice" class="tab-view">
+      <div class="sitter-bar">
+        <div>
+          <strong class="u1">Sitter / Caregiver Quick-View</strong>
+          <span class="u2">Hides the vault section for guests</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="sitterToggle" aria-label="Sitter mode">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="sec-header">
+        <span class="sec-title">Emergency Contacts &amp; Medical</span>
+        <span class="tag">PUBLIC ICE TIER</span>
+      </div>
+      <div id="iceCards"></div>
+
+      <!-- Hidden in Sitter Mode -->
+      <div id="vault-records">
+        <div class="sec-header u3">
+          <span class="sec-title">Vehicle &amp; Insurance</span>
+          <span class="tag">PHASE 2</span>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Insurance vault</h3>
+          <p class="u4">Comes in Phase 2, locked with a passcode. No policy numbers are stored in this file.</p>
+          <div class="info-grid">
+            <div class="info-box">
+              <span class="info-label">Roadside Assist</span>
+              <span class="info-val" id="roadsideVal"></span>
+            </div>
+          </div>
+          <div id="roadsideCall"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-gold" id="editDetails">&#9998; Edit my details</button>
+      <button class="btn btn-outline" id="beaconBtn">&#128294; White Screen Flashlight / Signal</button>
+    </section>
+
+    <!-- ==================== TAB 2: MAP & GPS ==================== -->
+    <section id="tab-map" class="tab-view">
+      <div class="sec-header">
+        <span class="sec-title">Rally Points &amp; Location</span>
+        <span class="tag">MAP: PHASE 2</span>
+      </div>
+
+      <div class="radar-box">
+        <div class="u5">PHONE GPS</div>
+        <div class="gps-readout" id="gpsCoords">No fix yet</div>
+        <div class="u6" id="gpsStatus">Tap below to get your location. GPS usually works without cell signal, but can take a minute; step outside if it's slow.</div>
+        <button class="btn btn-primary u7" id="gpsBtn">&#128205; Find My Location</button>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title u8">Safe Places &amp; Routes</h3>
+        <span class="u6">Saved on this phone. Distances appear after a GPS fix, for places with coordinates.</span>
+        <div id="placeList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOLS ==================== -->
+    <section id="tab-tools" class="tab-view">
+      <div class="sec-header">
+        <span class="sec-title">Live Dashboard</span>
+        <span class="tag">POWER</span>
+      </div>
+      <div class="card">
+        <button class="btn btn-primary" id="dashLive">&#9654; Start live GPS</button>
+        <div class="info-grid" id="dashGrid"></div>
+        <p class="note" id="dashNote">Live readings stop when you leave this screen, to save battery.</p>
+      </div>
+
+      <div class="sec-header">
+        <span class="sec-title">Tracks &amp; Spots</span>
+        <span class="tag">ON THIS PHONE</span>
+      </div>
+      <div class="card">
+        <button class="btn btn-gold" id="trackBtn">&#9679; Start recording a track</button>
+        <p class="note" id="trackStatus">Keep Robin open with the screen on while recording: phones pause GPS for web pages when the screen is off.</p>
+        <h3 class="card-title list-head">Saved spots</h3>
+        <div id="spotList"></div>
+        <h3 class="card-title list-head">Saved tracks</h3>
+        <div id="trackList"></div>
+        <button class="btn btn-outline" id="gpxAll">Export everything (GPX)</button>
+      </div>
+
+      <div class="card setting-row">
+        <div><strong>Robin's tips</strong><div class="muted">Pop-up help the first time you open each screen</div></div>
+        <label class="switch"><input type="checkbox" id="tipsToggle" aria-label="Robin's tips"><span class="slider"></span></label>
+      </div>
+      <div class="sec-header">
+        <span class="sec-title">Photo Location Scrubber</span>
+        <span class="tag u9">ON THIS PHONE</span>
+      </div>
+
+      <div class="card">
+        <p class="u10">
+          Pick a photo. Robin lists the hidden details in it (GPS location, phone model, date), makes a clean copy, then checks the copy. Nothing is uploaded.
+        </p>
+
+        <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" class="hidden">
+        <button class="drop-zone u11" id="dropZone">
+          <div class="u12">&#128247;</div>
+          <strong class="u13">Tap to Pick a Photo</strong>
+          <span class="u6">JPEG, PNG or WebP</span>
+        </button>
+
+        <div id="scrubberResults" class="hidden">
+          <div class="u14">
+            <strong class="u15">What was in the photo</strong>
+            <span class="tag" id="exifBadge">CHECKING</span>
+          </div>
+          <table class="meta-table" id="metaTable"></table>
+          <div class="u16">
+            <img id="cleanPreview" class="preview-img hidden" alt="Cleaned photo preview">
+          </div>
+          <a id="downloadCleanBtn" class="btn btn-gold hidden">&#128737; Save Clean Copy</a>
+        </div>
+      </div>
+      <p class="note">Robin version <span id="robinVersion">9b7ae5fd</span>. <span id="robinSaved"></span></p>
+    </section>
+
+    <!-- ==================== TAB 4: GUIDES ==================== -->
+    <section id="tab-guides" class="tab-view">
+      <div class="sec-header">
+        <span class="sec-title">Robin Field Guides &amp; Calm Mode</span>
+        <span class="tag">ZERO-PANIC</span>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Kids &amp; Family "Storm Calm Mode"</h3>
+        <p class="u17">
+          A simple checklist for severe weather warnings or sudden power outages.
+        </p>
+        <div class="step-check"><input type="checkbox" id="c1"><label for="c1"><strong>1. Put on sturdy shoes</strong> and grab your flashlight or glow stick.</label></div>
+        <div class="step-check"><input type="checkbox" id="c2"><label for="c2"><strong>2. Grab comfort gear</strong> (headphones, blanket and water bottle).</label></div>
+        <div class="step-check"><input type="checkbox" id="c3"><label for="c3"><strong>3. Go to the inside safe room</strong> away from windows, and stay until a grown-up says it's all clear.</label></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Away-From-Home Travel Checklist</h3>
+        <div class="step-check"><input type="checkbox" id="t1"><label for="t1">Clean location data from kids' and family photos before posting them (TOOLS tab).</label></div>
+        <div class="step-check"><input type="checkbox" id="t2"><label for="t2">Use your phone hotspot or a travel router instead of open hotel or airport Wi-Fi.</label></div>
+        <div class="step-check"><input type="checkbox" id="t3"><label for="t3">Charge from your own wall plug, not public USB ports.</label></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Radio Cheat Sheet</h3>
+        <div class="info-grid" id="radioGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-dock">
+    <button class="nav-item active" data-tab="home"><span class="nav-icon">&#127968;</span><span>HOME</span></button>
+    <button class="nav-item" data-tab="ice"><span class="nav-icon">&#129657;</span><span>ICE CARDS</span></button>
+    <button class="nav-item" data-tab="map"><span class="nav-icon">&#128506;</span><span>MAP</span></button>
+    <button class="nav-item" data-tab="tools"><span class="nav-icon">&#129520;</span><span>TOOLS</span></button>
+    <button class="nav-item" data-tab="guides"><span class="nav-icon">&#128214;</span><span>GUIDES</span></button>
+  </nav>
+
+  <!-- PANIC TRIAGE -->
+  <div id="panicModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Help checklist">
+    <div class="modal-card">
+      <div class="u18">
+        <div class="modal-robin"><svg aria-hidden="true"><use href="#robinFace" width="100%" height="100%"/></svg><strong>One step at a time. I'm right here.</strong></div>
+        <button class="u20" id="panicClose" aria-label="Close">&times;</button>
+      </div>
+      <a class="btn btn-call u21" href="tel:911">&#128222; Someone hurt or in danger? Call 911</a>
+      <div id="triageStep1">
+        <p class="u22">Take a deep breath. What is happening right now?</p>
+        <div id="triageOptions"></div>
+      </div>
+      <div id="triageStep2" class="hidden">
+        <h3 class="u23" id="triageTitle"></h3>
+        <div id="triageStepsContainer"></div>
+        <button class="btn btn-outline" id="triageBack">&larr; Back to all situations</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN WHITE LIGHT -->
+  <div id="beaconOverlay" class="beacon-overlay">
+    <h1 class="u24">WHITE LIGHT</h1>
+    <p class="u25">Turn your phone's brightness all the way up.</p>
+    <p class="u26" id="wakeNote"></p>
+    <button class="u27" id="beaconClose">CLOSE LIGHT</button>
+  </div>
+
+  <!-- SOS -->
+  <div id="sosOverlay" class="sos-overlay" role="alertdialog" aria-label="SOS is on">
+    <div class="sos-flash" id="sosFlash"></div>
+    <div class="sos-panel">
+      <div class="modal-robin"><svg aria-hidden="true"><use href="#robinFace" width="100%" height="100%"/></svg><div><h2>SOS IS ON</h2><div id="sosSay"></div></div></div>
+      <div class="gps-readout" id="sosLoc"></div>
+      <p class="note" id="sosMesh">Radio: not connected. Connect it on HOME to also send SOS over the mesh.</p>
+      <p class="note sos-reply" id="sosReply" aria-live="assertive"></p>
+      <a class="btn btn-gold" id="sosSms" href="sms:">&#9993; Text my location</a>
+      <p class="note" id="sosSmsNote"></p>
+      <a class="btn btn-call" href="tel:911">&#128222; Call 911</a>
+      <div class="sos-row">
+        <button class="btn btn-outline" id="sosTorch"></button>
+        <button class="btn btn-outline" id="sosSiren"></button>
+      </div>
+      <p class="note" id="sosNote"></p>
+      <button class="btn btn-stop" id="sosStop">STOP SOS</button>
+    </div>
+  </div>
+
+  <!-- LEAD ME BACK -->
+  <div id="navOverlay" class="nav-overlay" role="dialog" aria-label="Lead me back">
+    <div class="modal-robin"><svg aria-hidden="true"><use href="#robinFace" width="100%" height="100%"/></svg><div id="navSay">Follow the arrow. I'll count down the distance.</div></div>
+    <select class="nav-select" id="navPick" aria-label="Spot to go back to"></select>
+    <svg class="nav-arrow" id="navArrow" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#26354d" stroke-width="3"/><path d="M50 8 L72 70 L50 58 L28 70 Z" fill="#ffb703" stroke="#0b111a" stroke-width="2" stroke-linejoin="round"/></svg>
+    <div class="nav-dist" id="navDist">&mdash;</div>
+    <div class="muted" id="navDir"></div>
+    <p class="note" id="navSource"></p>
+    <button class="btn btn-outline" id="navClose">Close</button>
+  </div>
+
+  <!-- MY DETAILS -->
+  <div id="setupOverlay" class="nav-overlay setup-overlay" role="dialog" aria-label="My details">
+    <div class="setup-body">
+      <div class="modal-robin"><svg aria-hidden="true"><use href="#robinFace" width="100%" height="100%"/></svg><div><strong>My details</strong><div class="muted">Fill in what you want. Skip the rest.</div></div></div>
+      <div id="setupForm"></div>
+      <h4 class="list-head">Backup</h4>
+      <p class="note">For a new phone. The file isn't locked: anyone who gets it can read your details, spots and tracks. Radio chat isn't in it.</p>
+      <div class="sos-row"><button class="btn btn-outline" id="backupSave">Save a backup</button><button class="btn btn-outline" id="backupLoad">Load a backup</button></div>
+      <input type="file" id="backupFile" class="hidden" accept=".json,application/json" aria-label="Backup file">
+      <div class="setup-foot"><p class="note warn-note" id="setupMsg" role="alert"></p>
+        <div class="sos-row"><button class="btn btn-outline" id="setupCancel">Cancel</button><button class="btn btn-gold" id="setupSave">Save</button></div></div>
+    </div>
+  </div>
+
+  <!-- RADIO SCREEN -->
+  <div id="radioOverlay" class="nav-overlay radio-overlay" role="dialog" aria-label="Radio and chat">
+    <div class="modal-robin"><svg aria-hidden="true"><use href="#robinFace" width="100%" height="100%"/></svg><div id="radioSay">Chat over the radio, no cell service needed. Power users: signal and battery details are below.</div></div>
+    <h3 class="card-title">Chat with <span id="chatWho"></span></h3>
+    <div class="chat-list" id="chatList"></div>
+    <div class="chat-send"><input id="chatInput" maxlength="200" placeholder="Message" aria-label="Message"><button class="btn btn-primary small-btn" id="chatSend">Send</button></div>
+    <h3 class="card-title list-head">People on the mesh</h3>
+    <div id="peopleList"></div>
+    <h3 class="card-title list-head">Your radio</h3>
+    <p class="note warn-note hidden" id="radioScreenWarn"></p>
+    <div class="info-grid" id="radioInfo"></div>
+    <div class="radio-actions"><button class="btn btn-outline" id="radioDisconnect">Disconnect</button><button class="btn btn-outline" id="radioClose">Close</button></div>
+  </div>
+
+  <!-- INCOMING SOS -->
+  <div id="meshAlarm" class="sos-overlay" role="alertdialog" aria-label="SOS from your partner">
+    <div class="sos-panel">
+      <div class="modal-robin"><svg aria-hidden="true"><use href="#robinFace" width="100%" height="100%"/></svg><div><h2 id="alarmTitle">SOS</h2><div id="alarmSay"></div></div></div>
+      <div class="gps-readout" id="alarmLoc"></div>
+      <p class="note" id="alarmText"></p>
+      <button class="btn btn-gold" id="alarmLead">&#129517; Lead me there</button>
+      <button class="btn btn-primary" id="alarmSeen">&#10004; I see it</button>
+      <a class="btn btn-call" href="tel:911">&#128222; Call 911</a>
+      <button class="btn btn-stop" id="alarmClose">Close</button>
+    </div>
+  </div>
+
+  <!-- ROBIN TIP -->
+  <div id="robinTip" class="robin-tip hidden" role="status" aria-live="polite">
+    <svg class="tip-face" aria-hidden="true"><use href="#robinFace" width="100%" height="100%"/></svg>
+    <div><p id="tipText"></p><div class="tip-actions"><button id="tipOk">Got it</button><button id="tipOff">Turn off tips</button></div></div>
+  </div>
+
+<!-- Robin's details. Plain JSON: edit the text in quotes; keep the commas and braces.
+     "verify": true shows a VERIFY tag. "roadside": digits only, e.g. "1-800-123-4567". -->
+<script type="application/json" id="robin-data">
+{
+ "store": "robin.public.v1",
+ "household": {
+  "poison": "1-800-222-1222"
+ }
+}
+</script>
+<script>
+
+// PURE-BEGIN
+// Pure helpers: no DOM. Tested by tests/pure_tests.js.
+function formatCoord(lat, lon) {
+  const ns = lat < 0 ? "S" : "N", ew = lon < 0 ? "W" : "E";
+  return `${Math.abs(lat).toFixed(5)}° ${ns}, ${Math.abs(lon).toFixed(5)}° ${ew}`;
+}
+
+function distanceMiles(a, b) {
+  const R = 3958.8, rad = x => x * Math.PI / 180;
+  const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+function telHref(num) {
+  const s = String(num || "").trim();
+  const digits = s.replace(/\D/g, "");
+  if (digits.length < 3) return null;
+  return "tel:" + (s.startsWith("+") ? "+" : "") + digits;
+}
+
+function latin1(u8, start, end) {
+  let s = "";
+  for (let i = start; i < Math.min(end, u8.length); i++) s += String.fromCharCode(u8[i]);
+  return s;
+}
+
+// True if the EXIF (TIFF) data at u8[t..end) has a GPS section: tag 0x8825 in IFD0.
+function hasGpsPointer(u8, t, end) {
+  if (latin1(u8, t, t + 6) === "Exif\0\0") t += 6;
+  if (t + 8 > end) return false;
+  const order = latin1(u8, t, t + 2);
+  if (order !== "II" && order !== "MM") return false;
+  const little = order === "II";
+  const u16 = i => little ? u8[i] | (u8[i + 1] << 8) : (u8[i] << 8) | u8[i + 1];
+  const u32 = i => little ? (u8[i] | (u8[i + 1] << 8) | (u8[i + 2] << 16)) + u8[i + 3] * 16777216
+                          : u8[i] * 16777216 + ((u8[i + 1] << 16) | (u8[i + 2] << 8) | u8[i + 3]);
+  const ifd = t + u32(t + 4);
+  if (ifd + 2 > end) return false;
+  const count = u16(ifd);
+  for (let k = 0; k < count; k++) {
+    const e = ifd + 2 + k * 12;
+    if (e + 12 > end) return false;
+    if (u16(e) === 0x8825) return true;
+  }
+  return false;
+}
+
+function describeExif(u8, start, end, findings) {
+  const text = latin1(u8, start, end);
+  findings.push("EXIF block (camera details)");
+  if (hasGpsPointer(u8, start, Math.min(end, u8.length))) findings.push("GPS location");
+  if (/samsung|SM-[A-Z]/i.test(text)) findings.push("Device: Samsung");
+  else if (/apple|iphone/i.test(text)) findings.push("Device: Apple / iPhone");
+  else if (/google|pixel/i.test(text)) findings.push("Device: Google Pixel");
+  const d = text.match(/(19|20)\d{2}:\d{2}:\d{2} \d{2}:\d{2}:\d{2}/);
+  if (d) findings.push("Date taken: " + d[0]);
+}
+
+// Looks for metadata a stranger could read: EXIF (GPS, device, date), XMP, IPTC, comments, text tags.
+function scanMetadata(u8) {
+  const findings = [];
+  const n = u8.length;
+  if (n >= 2 && u8[0] === 0xFF && u8[1] === 0xD8) {
+    let i = 2, complete = false;
+    while (i + 2 <= n && u8[i] === 0xFF) {
+      const m = u8[i + 1];
+      if (m === 0xFF) { i++; continue; }             // fill byte
+      if (m === 0xD9 || m === 0xDA) { complete = true; break; }   // end of image / start of picture data
+      if (m === 0x01 || (m >= 0xD0 && m <= 0xD7)) { i += 2; continue; }
+      if (i + 4 > n) break;
+      const len = (u8[i + 2] << 8) | u8[i + 3];
+      if (len < 2 || i + 2 + len > n) break;
+      const start = i + 4, end = i + 2 + len;
+      const head = latin1(u8, start, Math.min(end, start + 64));
+      if (m === 0xE1 && head.startsWith("Exif")) describeExif(u8, start, end, findings);
+      else if (m === 0xE1) findings.push("XMP block (editing and location data)");
+      else if (m === 0xED) findings.push("IPTC block (captions, names, places)");
+      else if (m === 0xFE) findings.push("Comment");
+      else if (m >= 0xE3 && m <= 0xEF) findings.push("Extra APP" + (m - 0xE0) + " data");
+      i = end;
+    }
+    return {format: "jpeg", findings, complete};
+  }
+  const sig = [137, 80, 78, 71, 13, 10, 26, 10];
+  if (n >= 8 && sig.every((b, k) => u8[k] === b)) {
+    let i = 8, complete = false;
+    while (i + 8 <= n) {
+      const len = ((u8[i] << 24) >>> 0) + (u8[i + 1] << 16) + (u8[i + 2] << 8) + u8[i + 3];
+      const type = latin1(u8, i + 4, i + 8);
+      if (type === "eXIf") describeExif(u8, i + 8, i + 8 + len, findings);
+      else if (type === "tEXt" || type === "iTXt" || type === "zTXt") {
+        const key = latin1(u8, i + 8, Math.min(i + 8 + len, i + 88)).split("\0")[0];
+        findings.push("Text tag: " + key);
+      } else if (type === "tIME") findings.push("Saved-at time");
+      if (type === "IEND") { complete = true; break; }
+      i += 12 + len;
+    }
+    return {format: "png", findings, complete};
+  }
+  if (n >= 12 && latin1(u8, 0, 4) === "RIFF" && latin1(u8, 8, 12) === "WEBP") {
+    let i = 12;
+    while (i + 8 <= n) {
+      const type = latin1(u8, i, i + 4);
+      const len = (u8[i + 4] | (u8[i + 5] << 8) | (u8[i + 6] << 16) | (u8[i + 7] << 24)) >>> 0;
+      if (type === "EXIF") describeExif(u8, i + 8, i + 8 + len, findings);
+      else if (type === "XMP ") findings.push("XMP block (editing and location data)");
+      const next = i + 8 + len + (len % 2);
+      if (next > n) break;                          // chunk runs past the end: stop, incomplete
+      i = next;
+    }
+    return {format: "webp", findings, complete: i === n};
+  }
+  return {format: "other", findings, complete: false};
+}
+
+function cleanOutput(mime) {
+  if (mime === "image/png") return {mime: "image/png", ext: "png"};
+  if (mime === "image/webp") return {mime: "image/webp", ext: "webp"};
+  return {mime: "image/jpeg", ext: "jpg"};
+}
+
+// ---- step 1: navigation, tracks, SOS, storage ----
+const toRad = x => x * Math.PI / 180, toDeg = x => x * 180 / Math.PI;
+const norm360 = d => ((d % 360) + 360) % 360;
+
+function bearingDeg(a, b) {
+  const y = Math.sin(toRad(b.lon - a.lon)) * Math.cos(toRad(b.lat));
+  const x = Math.cos(toRad(a.lat)) * Math.sin(toRad(b.lat)) -
+            Math.sin(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.cos(toRad(b.lon - a.lon));
+  return norm360(toDeg(Math.atan2(y, x)));
+}
+
+function cardinal(deg) {
+  return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(norm360(deg) / 45) % 8];
+}
+
+// deviceorientationabsolute alpha turns counterclockwise from north; add the screen rotation.
+function headingFromOrientation(alpha, screenAngle) {
+  return norm360(360 - alpha + (screenAngle || 0));
+}
+
+function relativeArrow(bearing, heading) {
+  return norm360(bearing - heading);
+}
+
+function metersBetween(a, b) {
+  return distanceMiles(a, b) * 1609.344;
+}
+
+function shouldAddPoint(last, next, accuracyM) {
+  if (!last) return true;
+  return metersBetween(last, next) >= Math.max(10, accuracyM || 0);
+}
+
+function trackMiles(points) {
+  let d = 0;
+  for (let i = 1; i < points.length; i++) d += distanceMiles(points[i - 1], points[i]);
+  return d;
+}
+
+function formatDuration(ms) {
+  const min = Math.floor(ms / 60000);
+  if (min < 60) return min + " min";
+  return Math.floor(min / 60) + " h " + String(min % 60).padStart(2, "0") + " min";
+}
+
+function asciiTime(d) {
+  const h = d.getHours(), m = d.getMinutes();
+  return (h % 12 || 12) + ":" + String(m).padStart(2, "0") + (h < 12 ? "AM" : "PM");
+}
+
+// Plain GSM-7 text that fits in one SMS: no degree or plus-minus signs, ASCII time.
+function sosMessage(fix, date) {
+  if (!fix) return `SOS from Robin: I need help. Location unknown right now (no GPS fix). Sent ${asciiTime(date)}.`;
+  const q = fix.lat.toFixed(5) + "," + fix.lon.toFixed(5);
+  const when = asciiTime(Number.isFinite(fix.time) ? new Date(fix.time) : date);
+  return `SOS from Robin: I need help. I'm at ${q} (+/-${Math.round(fix.acc)}m, GPS ${when}). Map: https://maps.google.com/?q=${q}`;
+}
+
+// Next arrow angle, taking the short way round from the previous one (no full spins).
+function continuousAngle(prev, target) {
+  return prev + ((((target - prev) % 360) + 540) % 360 - 180);
+}
+
+function smoothHeading(prev, next, k) {
+  if (prev === null || prev === undefined) return norm360(next);
+  return norm360(prev + k * (continuousAngle(prev, next) - prev));
+}
+
+function smsHref(numbers, body) {
+  const nums = (numbers || []).map(telHref).filter(Boolean).map(h => h.slice(4));
+  return "sms:" + nums.join(",") + "?body=" + encodeURIComponent(body);
+}
+
+// On/off durations in ms for "SOS" in Morse. The unit is at least 250 ms: at most 2 flashes a second.
+function morseSOS(unitMs) {
+  const u = Math.max(250, unitMs || 0);
+  const s = [u, u, u, u, u, 3 * u], o = [3 * u, u, 3 * u, u, 3 * u, 3 * u];
+  const end = s.slice(0, 5).concat([7 * u]);
+  return s.concat(o, end);
+}
+
+function xmlEscape(v) {
+  return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                  .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+
+function toGPX(data) {
+  const iso = t => { const d = new Date(t); return isNaN(d.getTime()) ? null : d.toISOString(); };
+  const timeTag = t => { const v = iso(t); return v ? `<time>${v}</time>` : ""; };
+  const ll = p => `lat="${Number(p.lat).toFixed(5)}" lon="${Number(p.lon).toFixed(5)}"`;
+  const out = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<gpx version="1.1" creator="Robin Pocket ICE" xmlns="http://www.topografix.com/GPX/1/1">'];
+  for (const s of data.spots || [])
+    out.push(`<wpt ${ll(s)}>${timeTag(s.time)}<name>${xmlEscape(s.name)}</name></wpt>`);
+  for (const t of data.tracks || []) {
+    out.push(`<trk><name>${xmlEscape(t.name)}</name><trkseg>`);
+    for (const p of t.points || []) out.push(`<trkpt ${ll(p)}>${timeTag(p.t)}</trkpt>`);
+    out.push("</trkseg></trk>");
+  }
+  out.push("</gpx>");
+  return out.join("\n");
+}
+
+const isNum = v => typeof v === "number" && Number.isFinite(v);
+function cleanPoints(points) {
+  return (Array.isArray(points) ? points : []).filter(p => p && isNum(p.lat) && isNum(p.lon))
+    .map(p => ({lat: p.lat, lon: p.lon, t: isNum(p.t) ? p.t : 0}));
+}
+
+function loadStore(text) {
+  let d = {};
+  try { d = JSON.parse(text); } catch (e) { d = {}; }
+  if (!d || typeof d !== "object" || Array.isArray(d)) d = {};
+  const spots = (Array.isArray(d.spots) ? d.spots : []).filter(x => x && isNum(x.lat) && isNum(x.lon))
+    .map(x => ({name: typeof x.name === "string" ? x.name : "Spot", lat: x.lat, lon: x.lon,
+                acc: isNum(x.acc) ? x.acc : 0, time: isNum(x.time) ? x.time : 0}));
+  const tracks = (Array.isArray(d.tracks) ? d.tracks : []).filter(x => x && Array.isArray(x.points))
+    .map(x => ({name: typeof x.name === "string" ? x.name : "Track", start: isNum(x.start) ? x.start : 0,
+                end: isNum(x.end) ? x.end : 0, points: cleanPoints(x.points)}));
+  const r = d.recording, details = cleanDetails(d.details), extra = {};
+  if (details) extra.details = details;
+  if (d.welcomed === true) extra.welcomed = true;
+  return {
+    ...extra, spots, tracks,
+    tipsSeen: (d.tipsSeen && typeof d.tipsSeen === "object" && !Array.isArray(d.tipsSeen)) ? d.tipsSeen : {},
+    tipsOff: d.tipsOff === true,
+    recording: (r && isNum(r.start) && Array.isArray(r.points)) ? {start: r.start, points: cleanPoints(r.points)} : null,
+    mesh: cleanMesh(d.mesh)
+  };
+}
+
+function cleanMesh(m) {
+  if (!m || typeof m !== "object" || Array.isArray(m)) return {messages: [], nodes: {}, partner: null};
+  const messages = (Array.isArray(m.messages) ? m.messages : [])
+    .filter(x => x && isNum(x.from) && isNum(x.to) && typeof x.text === "string" && isNum(x.time))
+    .map(x => ({from: x.from, to: x.to, text: x.text, time: x.time, id: isNum(x.id) ? x.id : 0, mine: x.mine === true})).slice(-50);
+  const nodes = {};
+  const src = (m.nodes && typeof m.nodes === "object" && !Array.isArray(m.nodes)) ? m.nodes : {};
+  for (const v of Object.values(src)) {
+    if (!v || !isNum(v.num)) continue;
+    const u = v.user, p = v.position;
+    nodes[v.num] = {num: v.num,
+      user: u && typeof u.longName === "string" ? {longName: u.longName, shortName: typeof u.shortName === "string" ? u.shortName : "", id: "", hwModel: 0} : null,
+      position: p && isNum(p.lat) && isNum(p.lon) ? {lat: p.lat, lon: p.lon, alt: null, time: isNum(p.time) ? p.time : 0} : null,
+      lastHeard: isNum(v.lastHeard) ? v.lastHeard : 0, snr: null, rssi: null, metrics: null, hopsAway: null};
+  }
+  return {messages, nodes, partner: isNum(m.partner) ? m.partner : null};
+}
+
+// A track cut off by a tab reload becomes a saved track. Returns true if one was saved.
+function recoverTrack(st) {
+  const r = st.recording;
+  st.recording = null;
+  if (!r || r.points.length < 2) return false;
+  const end = r.points[r.points.length - 1].t || r.start;
+  st.tracks.push({name: "Recovered track \u00B7 " + new Date(r.start).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}),
+                  start: r.start, end, points: r.points});
+  return true;
+}
+// ---- Meshtastic over Bluetooth: a small protobuf codec (only what Robin needs) ----
+const PORT = {TEXT: 1, POSITION: 3, NODEINFO: 4, ROUTING: 5, TELEMETRY: 67};
+const BROADCAST = 0xFFFFFFFF;
+function pbVarint(out, v) {
+  let b = typeof v === "bigint" ? v : BigInt(v);
+  if (b < 0n) b = BigInt.asUintN(64, b);
+  do { let byte = Number(b & 0x7Fn); b >>= 7n; if (b) byte |= 0x80; out.push(byte); } while (b);
+}
+function pbEncode(fields) {
+  const out = [];
+  for (const [num, kind, value] of fields) {
+    if (value === undefined || value === null) continue;
+    if (kind === "v" || kind === "i32") {
+      pbVarint(out, num << 3); pbVarint(out, kind === "v" ? (value === true ? 1 : value === false ? 0 : value >>> 0) : (value | 0));
+    } else if (kind === "f32" || kind === "sf32" || kind === "float") {
+      pbVarint(out, (num << 3) | 5);
+      const dv = new DataView(new ArrayBuffer(4));
+      if (kind === "float") dv.setFloat32(0, value, true); else if (kind === "sf32") dv.setInt32(0, value, true); else dv.setUint32(0, value >>> 0, true);
+      out.push(...new Uint8Array(dv.buffer));
+    } else {
+      const bytes = kind === "str" ? new TextEncoder().encode(value) : value;
+      pbVarint(out, (num << 3) | 2); pbVarint(out, bytes.length); out.push(...bytes);
+    }
+  }
+  return new Uint8Array(out);
+}
+function pbDecode(u8) {
+  const f = {};
+  let i = 0;
+  const varint = () => {
+    let r = 0n, s = 0n;
+    for (let k = 0; k < 10; k++) {
+      if (i >= u8.length) return null;
+      const b = u8[i++];
+      r |= BigInt(b & 0x7F) << s; s += 7n;
+      if (!(b & 0x80)) return r <= 9007199254740991n ? Number(r) : r;
+    }
+    return null;
+  };
+  while (i < u8.length) {
+    const key = varint();
+    if (key === null || typeof key === "bigint") return null;
+    const num = Math.floor(key / 8), wt = key % 8;
+    let v;
+    if (wt === 0) { v = varint(); if (v === null) return null; }
+    else if (wt === 1) { if (i + 8 > u8.length) return null; v = u8.slice(i, i + 8); i += 8; }
+    else if (wt === 2) { const n = varint(); if (n === null || typeof n === "bigint" || i + n > u8.length) return null; v = u8.slice(i, i + n); i += n; }
+    else if (wt === 5) { if (i + 4 > u8.length) return null; v = new DataView(u8.buffer, u8.byteOffset + i, 4).getUint32(0, true); i += 4; }
+    else return null;
+    (f[num] = f[num] || []).push({wt, v});
+  }
+  return f;
+}
+function pbLast(a) { return a && a.length ? a[a.length - 1].v : undefined; }
+function pbU32(a) { const v = pbLast(a); return v === undefined ? 0 : typeof v === "bigint" ? Number(BigInt.asUintN(32, v)) : (v instanceof Uint8Array ? 0 : v >>> 0); }
+function pbI32(a) { const v = pbLast(a); return (typeof v === "number" || typeof v === "bigint") ? Number(BigInt.asIntN(32, BigInt(v))) : 0; }
+function pbSf32(a) { const v = pbLast(a); return v === undefined ? undefined : v | 0; }
+function pbFloat(a) {
+  const v = pbLast(a); if (v === undefined) return undefined;
+  const dv = new DataView(new ArrayBuffer(4)); dv.setUint32(0, v, true); return dv.getFloat32(0, true);
+}
+function pbStr(a) { const v = pbLast(a); return v instanceof Uint8Array ? new TextDecoder().decode(v) : ""; }
+function pbMsg(a) { const v = pbLast(a); return v instanceof Uint8Array ? pbDecode(v) : null; }
+
+function encodeWantConfig(nonce) { return pbEncode([[3, "v", nonce]]); }
+function encodePacket(to, id, portnum, payload, wantAck) {
+  const data = pbEncode([[1, "v", portnum], [2, "bytes", payload]]);
+  const mp = pbEncode([[2, "f32", to], [3, "v", 0], [4, "msg", data], [6, "f32", id], [9, "v", 3], [10, "v", !!wantAck]]);
+  return pbEncode([[1, "msg", mp]]);
+}
+function encodeTextPacket(o) { return encodePacket(o.to, o.id, PORT.TEXT, new TextEncoder().encode(o.text), o.wantAck); }
+function encodePosition(o) {
+  return pbEncode([[1, "sf32", Math.round(o.lat * 1e7)], [2, "sf32", Math.round(o.lon * 1e7)],
+    [3, "i32", o.alt == null ? undefined : Math.round(o.alt)], [4, "f32", o.time]]);
+}
+function encodePositionPacket(o) { return encodePacket(o.to, o.id, PORT.POSITION, encodePosition(o), false); }
+
+function decodePosition(u8) {
+  const f = pbDecode(u8); if (!f) return null;
+  const la = pbSf32(f[1]), lo = pbSf32(f[2]);
+  if (la === undefined || lo === undefined || (la === 0 && lo === 0)) return null;
+  return {lat: la / 1e7, lon: lo / 1e7, alt: f[3] ? pbI32(f[3]) : null, time: f[4] ? pbU32(f[4]) : 0};
+}
+function decodeUser(f) { return f ? {id: pbStr(f[1]), longName: pbStr(f[2]), shortName: pbStr(f[3]), hwModel: pbU32(f[5])} : null; }
+function metricsFrom(f) {
+  if (!f) return null;
+  return {battery: f[1] ? pbU32(f[1]) : null, voltage: pbFloat(f[2]) ?? null, chUtil: pbFloat(f[3]) ?? null,
+    airUtil: pbFloat(f[4]) ?? null, uptime: f[5] ? pbU32(f[5]) : null};
+}
+function decodeDeviceMetrics(u8) { return metricsFrom(pbDecode(u8)); }
+function decodeTelemetry(u8) { const f = pbDecode(u8); if (!f) return null; return {time: pbU32(f[1]), metrics: metricsFrom(pbMsg(f[2]))}; }
+function decodeRouting(u8) { const f = pbDecode(u8); return {errorReason: f ? pbU32(f[3]) : 0}; }
+function decodeNodeInfo(f) {
+  const pv = pbLast(f[3]);
+  return {num: pbU32(f[1]), user: decodeUser(pbMsg(f[2])), position: pv instanceof Uint8Array ? decodePosition(pv) : null,
+    snr: pbFloat(f[4]) ?? null, lastHeard: pbU32(f[5]), metrics: metricsFrom(pbMsg(f[6])), hopsAway: f[9] ? pbU32(f[9]) : null};
+}
+function decodePacket(u8) {
+  const f = typeof u8 === "object" && !(u8 instanceof Uint8Array) ? u8 : pbDecode(u8);
+  if (!f) return null;
+  const d = pbMsg(f[4]);
+  return {from: pbU32(f[1]), to: pbU32(f[2]), id: pbU32(f[6]), channel: pbU32(f[3]),
+    rxSnr: pbFloat(f[8]) ?? null, rxRssi: f[12] ? pbI32(f[12]) : null, rxTime: pbU32(f[7]),
+    hopStart: pbU32(f[15]), hopLimit: pbU32(f[9]), wantAck: pbU32(f[10]) === 1, encrypted: !!f[5],
+    portnum: d ? pbU32(d[1]) : 0, payload: d && pbLast(d[2]) instanceof Uint8Array ? pbLast(d[2]) : new Uint8Array(0),
+    requestId: d ? pbU32(d[6]) : 0};
+}
+// Meshtastic's well-known default key, written out in full (only its last byte varies). Everyone has it.
+const PUBLIC_KEY = [0xd4, 0xf1, 0xbb, 0x3a, 0x20, 0x29, 0x07, 0x59, 0xf0, 0xbc, 0xff, 0xab, 0xcf, 0x4e, 0x69];
+function isPublicKey(k) { return k.length === 16 && PUBLIC_KEY.every((b, i) => k[i] === b); }
+function decodeFromRadio(u8) {
+  const f = pbDecode(u8); if (!f) return null;
+  if (f[2]) { const p = decodePacket(pbMsg(f[2])); return p ? {kind: "packet", pkt: p} : null; }
+  if (f[3]) { const m = pbMsg(f[3]); return m ? {kind: "myInfo", myNode: pbU32(m[1])} : null; }
+  if (f[4]) { const m = pbMsg(f[4]); return m ? {kind: "nodeInfo", node: decodeNodeInfo(m)} : null; }
+  if (f[5]) {
+    const c = pbMsg(f[5]); if (!c) return null;
+    const l = pbMsg(c[6]);
+    return {kind: "config", lora: l ? {usePreset: pbU32(l[1]) === 1, preset: pbU32(l[2]), region: pbU32(l[7])} : null};
+  }
+  if (f[7]) return {kind: "configComplete", id: pbU32(f[7])};
+  if (f[8]) return {kind: "rebooted"};
+  if (f[10]) {
+    const c = pbMsg(f[10]); if (!c) return null;
+    const s = pbMsg(c[2]) || {}, key = pbLast(s[2]);
+    // Only whether it's private is kept, never the name or key. The key alone decides: a private channel can have a blank name.
+    return {kind: "channel", index: pbU32(c[1]), priv: key instanceof Uint8Array && key.length > 1 && !isPublicKey(key)};
+  }
+  if (f[13]) { const m = pbMsg(f[13]); return {kind: "metadata", firmware: m ? pbStr(m[1]) : ""}; }
+  return {kind: "other"};
+}
+
+// ---- Mesh state: what Robin knows about the radio and the people on the mesh ----
+function newMesh() { return {myNode: 0, nodes: {}, lora: null, channel0: null, firmware: "", ready: false, outbox: {}, messages: []}; }
+function meshNode(st, num) { return st.nodes[num] || (st.nodes[num] = {num, user: null, position: null, snr: null, rssi: null, lastHeard: 0, metrics: null, hopsAway: null}); }
+function pushMessage(st, m) { st.messages.push(m); if (st.messages.length > 200) st.messages.splice(0, st.messages.length - 200); }
+function meshQueue(st, o, nowSec) {
+  st.outbox[o.id] = {to: o.to, status: "sending", time: nowSec};
+  pushMessage(st, {from: st.myNode, to: o.to, text: o.text, time: nowSec, id: o.id, mine: true});
+}
+function meshApply(st, fr, nowSec) {
+  if (!fr) return st;
+  if (fr.kind === "myInfo") st.myNode = fr.myNode;
+  else if (fr.kind === "nodeInfo") {
+    const n = meshNode(st, fr.node.num);
+    for (const k of ["user", "position", "snr", "metrics", "hopsAway"]) if (fr.node[k] != null) n[k] = fr.node[k];
+    if (fr.node.lastHeard) n.lastHeard = Math.max(n.lastHeard, fr.node.lastHeard);
+  } else if (fr.kind === "config") { if (fr.lora) st.lora = fr.lora; }
+  else if (fr.kind === "channel") { if (fr.index === 0) st.channel0 = {priv: fr.priv}; }
+  else if (fr.kind === "metadata") st.firmware = fr.firmware;
+  else if (fr.kind === "configComplete") st.ready = true;
+  else if (fr.kind === "packet") {
+    const p = fr.pkt;
+    if (!p || p.encrypted || !p.from) return st;
+    const n = meshNode(st, p.from);
+    if (p.from !== st.myNode) {
+      n.lastHeard = nowSec;
+      if (p.rxSnr) n.snr = p.rxSnr;
+      if (p.rxRssi) n.rssi = p.rxRssi;
+      if (p.hopStart) n.hopsAway = p.hopStart - p.hopLimit;
+    }
+    if (p.portnum === PORT.TEXT) pushMessage(st, {from: p.from, to: p.to, text: new TextDecoder().decode(p.payload), time: nowSec, id: p.id});
+    else if (p.portnum === PORT.POSITION) { const pos = decodePosition(p.payload); if (pos) n.position = pos; }
+    else if (p.portnum === PORT.NODEINFO) { const u = decodeUser(pbDecode(p.payload)); if (u) n.user = u; }
+    else if (p.portnum === PORT.TELEMETRY) { const tl = decodeTelemetry(p.payload); if (tl && tl.metrics) n.metrics = tl.metrics; }
+    else if (p.portnum === PORT.ROUTING && st.outbox[p.requestId]) {
+      const o = st.outbox[p.requestId], err = decodeRouting(p.payload).errorReason;
+      if (o.status === "delivered") return st;
+      o.err = err;
+      o.status = err !== 0 ? "failed" : (p.from === o.to ? "delivered" : "sent");
+    }
+  }
+  return st;
+}
+function settingsWarnings(st, partnerName) {
+  const w = [];
+  if (!st.lora) return w;
+  if (st.lora.region !== 1) w.push("Your radio's region isn't set to US.");
+  if (!st.lora.usePreset || st.lora.preset !== 9) w.push(`Your radio isn't on the LONG_TURBO preset; ${partnerName}'s must match.`);
+  if (st.channel0 && !st.channel0.priv) w.push("Channel 0 is the public channel: strangers nearby can read your SOS and check-ins, with your location. Set the private family channel in the Meshtastic app.");
+  return w;
+}
+function partnerNode(st, mesh) {
+  const id = mesh && mesh.partner_node;
+  if (typeof id === "number" && id > 0) return id >>> 0;
+  if (typeof id === "string" && /^!?[0-9a-f]{8}$/i.test(id)) return parseInt(id.replace("!", ""), 16) >>> 0;
+  const others = Object.values(st.nodes).filter(n => n.num !== st.myNode && n.user);
+  const want = ((mesh && mesh.partner) || "").toLowerCase();
+  const byName = want ? others.filter(n => (n.user.longName + " " + n.user.shortName).toLowerCase().includes(want)) : [];
+  return byName.length ? byName[0].num : null;
+}
+const CHECKINS = ["I'm OK.", "On my way.", "Need help (not an emergency)."];
+function checkinText(i, fix) { return CHECKINS[i] + (fix ? ` At ${fix.lat.toFixed(5)},${fix.lon.toFixed(5)}.` : ""); }
+function meshSosText(fix, date, name) {
+  let nm = String(name || "Robin").trim() || "Robin";
+  const body = sosMessage(fix, date).replace(/^SOS from Robin/, "");
+  for (;;) {
+    const s = `SOS from ${nm} (Robin)` + body;
+    if (new TextEncoder().encode(s).length <= 200 || nm.length <= 1) return s;
+    nm = nm.slice(0, -1);
+  }
+}
+function isSosText(s) { return /^SOS from /.test(s || ""); }
+function isSeenText(s) { return /^SOS seen/.test(s || ""); }
+function isCancelText(s) { return /^SOS cancelled/.test(s || ""); }
+function sosLocation(s) {
+  const m = /q=(-?\d+\.\d+),(-?\d+\.\d+)/.exec(s || "") || /(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/.exec(s || "");
+  if (!m) return null;
+  const lat = parseFloat(m[1]), lon = parseFloat(m[2]);
+  return Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? {lat, lon} : null;
+}
+function seenName(s) { const m = /^SOS seen by (.+?)\.(?: |$)/.exec(s || ""); return m ? m[1] : ""; }
+// Does this "SOS seen" answer MY SOS? It must come from the partner, or over the private family channel.
+// The words don't say whose SOS they answer, so one sent to everyone counts only when no other call is open
+// (calls: node -> time of its last SOS, forgotten after an hour; nobody answers their own).
+function seenCounts(pkt, o) {
+  const toAll = pkt.to === BROADCAST;
+  if (pkt.from !== o.partner && !(o.priv && toAll && pkt.channel === 0)) return false;
+  if (!toAll) return pkt.to === o.myNode;
+  return !Object.entries(o.calls).some(([n, t]) => Number(n) !== pkt.from && o.nowMs - t < 3600000);
+}
+// SOS text every minute until a family radio answers "SOS seen"; after that the position every 2 minutes.
+// A relay doesn't stop it: the radio reports one for any radio that repeats the packet, even one that can't read it.
+function sosDue(sos, nowMs) {
+  if (sos.refused && !sos.seen && sos.lastSentMs !== null) return nowMs - sos.lastSentMs >= 5000 ? "sos" : null;   // it never went out
+  const kind = sos.seen ? "position" : "sos";
+  if (sos.lastSentMs == null) return kind;
+  return nowMs - sos.lastSentMs >= (kind === "sos" ? 60000 : 120000) ? kind : null;
+}
+function nodeLabel(n) {
+  return (n.user && (n.user.longName || n.user.shortName)) || "!" + (n.num >>> 0).toString(16).padStart(8, "0");
+}
+function agoText(sec) {
+  if (sec < 60) return "just now";
+  if (sec < 3600) return Math.floor(sec / 60) + " min ago";
+  if (sec < 86400) return Math.floor(sec / 3600) + " h ago";
+  return Math.floor(sec / 86400) + " d ago";
+}
+
+// ---- Personal details, typed in on the phone ----
+const cut = (v, n) => typeof v === "string" ? v.trim().slice(0, n) : "";
+function cleanFact(v) {
+  const f = {text: cut(v && typeof v === "object" ? v.text : v, 300)};
+  if (f.text && v && v.verify === true) f.verify = true;
+  return f;
+}
+function cleanDetails(raw) {
+  const obj = v => v && typeof v === "object" && !Array.isArray(v) ? v : null;
+  const d = obj(raw);
+  if (!d) return null;
+  const L = obj(d.lead) || {}, H = obj(d.household) || {}, M = obj(d.mesh) || {};
+  const list = v => (Array.isArray(v) ? v : []).filter(obj).slice(0, 20);
+  return {
+    lead: {title: cut(L.title, 60), who: cut(L.who, 120), alert: cleanFact(L.alert), blood: cleanFact(L.blood), rally: cleanFact(L.rally)},
+    household: {clinic: cleanFact(H.clinic), poison: cut(H.poison, 40), water: cleanFact(H.water), breaker: cleanFact(H.breaker)},
+    roadside: cut(d.roadside, 40),
+    sos_contacts: list(d.sos_contacts).map(c => ({name: cut(c.name, 60), number: cut(c.number, 40)})).filter(c => c.name || c.number),
+    mesh: {me: cut(M.me, 40), partner: cut(M.partner, 40), partner_node: typeof M.partner_node === "number" ? M.partner_node : cut(M.partner_node, 12)},
+    places: list(d.places).map(p => {
+      const good = isNum(p.lat) && isNum(p.lon) && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180;
+      const o = {name: cut(p.name, 60), note: cut(p.note, 200), color: /^--[a-z-]+$/.test(p.color || "") ? p.color : "--ice-cyan", lat: good ? p.lat : null, lon: good ? p.lon : null};
+      if (p.verify === true) o.verify = true;
+      return o;
+    }).filter(p => p.name),
+    radio: list(d.radio).map(x => Object.assign({label: cut(x.label, 60)}, cleanFact(x))).filter(x => x.label || x.text)
+  };
+}
+// VERIFY means nobody has confirmed the fact yet: it stays until the text is changed or the box is ticked.
+function mergeChecked(old, text, checked) {
+  const f = {text};
+  if (old && old.verify && old.text === text && !checked) f.verify = true;
+  return f;
+}
+function parseCoords(s) {
+  const m = /^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/.exec(s || "");
+  if (!m) return null;
+  const lat = parseFloat(m[1]), lon = parseFloat(m[2]);
+  return Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? {lat, lon} : null;
+}
+function makeBackup(store, details, when) {   // radio chat is left out on purpose
+  return JSON.stringify({app: "robin", v: 1, saved: when, details, spots: store.spots, tracks: store.tracks}, null, 1);
+}
+function readBackup(text) {
+  let d = null;
+  try { d = JSON.parse(text); } catch (e) { d = null; }
+  if (!d || typeof d !== "object" || d.app !== "robin" || typeof d.v !== "number") return {ok: false, error: "That isn't a Robin backup, or it's damaged. Nothing was changed."};
+  if (d.v > 1) return {ok: false, error: "That backup is from a newer Robin. Update Robin first. Nothing was changed."};
+  const st = loadStore(JSON.stringify({details: d.details, spots: d.spots, tracks: d.tracks}));
+  if (!st.details) return {ok: false, error: "That backup has no details in it. Nothing was changed."};
+  return {ok: true, data: {details: st.details, spots: st.spots, tracks: st.tracks}};
+}
+
+// PURE-END
+// ===== Starting details come from the robin-data block above (plain JSON). Details saved on the phone replace them. =====
+const ROBIN_FALLBACK = {lead: {title: "Details missing", who: "", alert: {text: ""}, blood: "", rally: ""},
+  household: {clinic: "", poison: "1-800-222-1222", water: "", breaker: ""}, roadside: "", sos_contacts: [], places: [], radio: []};
+let ROBIN, dataError = false;
+try { ROBIN = JSON.parse(document.getElementById("robin-data").textContent); }
+catch (e) { ROBIN = ROBIN_FALLBACK; dataError = true; }
+
+// ===== DOM helpers (text only, never HTML) =====
+const $ = id => document.getElementById(id);
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "style") e.style.cssText = v; else if (k === "class") e.className = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k !== null && k !== undefined) e.append(k);
+  return e;
+}
+const txt = v => (v && typeof v === "object") ? v.text : v;
+const verifyTag = v => (v && v.verify) ? el("span", {class: "tag verify"}, "VERIFY") : null;
+function infoBox(label, v) {
+  return el("div", {class: "info-box"}, el("span", {class: "info-label"}, label),
+            el("span", {class: "info-val"}, txt(v) || "Not set"), verifyTag(v));
+}
+function callButton(label, num) {
+  const href = telHref(num);
+  return href ? el("a", {class: "btn btn-call", href}, "\u{1F4DE} " + label) : null;
+}
+
+// ===== ICE cards =====
+function renderIce() {
+  const L = ROBIN.lead, H = ROBIN.household;
+  const alert = el("span", {class: "tag alert"}, txt(L.alert) || "MEDICAL ALERT NOT SET");
+  const lead = el("div", {class: "card"},
+    el("div", {class: "card-header"},
+      el("div", {}, el("h3", {class: "card-title"}, L.title || "Name not set"),
+        el("span", {style: "font-size:0.8rem; color:var(--text-muted);"}, L.who)),
+      el("div", {style: "text-align:right"}, alert, verifyTag(L.alert))),
+    el("div", {class: "info-grid"}, infoBox("Blood Type", L.blood), infoBox("Emergency Rally", L.rally)),
+    callButton("Call 911", "911"));
+  const house = el("div", {class: "card"},
+    el("div", {class: "card-header"},
+      el("h3", {class: "card-title"}, "Household & Kids Summary"), el("span", {class: "tag"}, "CAREGIVER SAFE")),
+    el("div", {class: "info-grid"},
+      infoBox("Doctor / Clinic", H.clinic), infoBox("Poison Control", H.poison),
+      infoBox("Main Water Shutoff", H.water), infoBox("Main Breaker", H.breaker)),
+    callButton("Call Poison Control", H.poison));
+  $("iceCards").replaceChildren(lead, house);
+  $("roadsideVal").textContent = ROBIN.roadside || "Not set";
+  $("roadsideCall").replaceChildren(callButton("Call Roadside Assist", ROBIN.roadside) || "");
+}
+
+// ===== Places and GPS =====
+let lastFix = null;
+function renderPlaces() {
+  const rows = ROBIN.places.map(p => {
+    let right = p.label || "\u2014";
+    if (lastFix && p.lat !== null && p.lon !== null) right = distanceMiles(lastFix, p).toFixed(1) + " mi";
+    return el("div", {class: "pin-item"},
+      el("div", {},
+        el("div", {}, el("span", {class: "pin-dot", style: `background:var(${p.color});`}), el("strong", {}, p.name)),
+        el("div", {style: "font-size:0.78rem; color:var(--text-muted);"}, p.note), verifyTag(p)),
+      el("span", {class: "tag"}, right));
+  });
+  $("placeList").replaceChildren(...rows);
+}
+function getDeviceGPS() {
+  const status = $("gpsStatus");
+  if (!navigator.geolocation) { status.textContent = "This browser can't read the phone's location."; return; }
+  status.textContent = "Looking for a GPS fix\u2026";
+  navigator.geolocation.getCurrentPosition(pos => {
+    lastFix = {lat: pos.coords.latitude, lon: pos.coords.longitude};
+    $("gpsCoords").textContent = `${formatCoord(lastFix.lat, lastFix.lon)} (\u00B1${Math.round(pos.coords.accuracy)} m)`;
+    status.textContent = "Location found at " + new Date(pos.timestamp).toLocaleTimeString() + ".";
+    renderPlaces();
+  }, err => {
+    status.textContent = err.code === 1
+      ? "Location permission is off for this page. Turn it on in the browser settings."
+      : "No GPS fix right now. Step outside or near a window and try again.";
+    if (lastFix) status.textContent += " Showing your last fix.";
+  }, {enableHighAccuracy: true, timeout: 30000, maximumAge: 60000});
+}
+
+// ===== Online / offline pill (real browser state) =====
+function renderNet() {
+  const on = navigator.onLine;
+  $("netText").textContent = on ? "ONLINE" : "OFFLINE";
+  $("netPill").classList.toggle("off", !on);
+}
+
+// ===== Tabs, sitter mode =====
+function switchTab(tabId, btn) {
+  document.querySelectorAll(".tab-view").forEach(e => e.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(e => e.classList.remove("active"));
+  $("tab-" + tabId).classList.add("active");
+  btn.classList.add("active");
+  window.scrollTo(0, 0);
+  if (currentTab === "tools" && tabId !== "tools") stopDash();
+  currentTab = tabId;
+  tipFor(tabId);
+}
+
+// ===== Help checklist =====
+function triageFlows() {
+  return {
+    power: {title: "Power Out / Grid Down", steps: [
+      "Check if neighbors have power. If the whole area is dark, unplug computers and TVs to protect them from a surge when power returns.",
+      "Keep the fridge and freezer closed. A fridge stays cold about 4 hours; a full freezer about 48 hours.",
+      "Generator: set it at least 20 feet from the house, away from windows and doors, BEFORE starting it. Never run it inside or in the garage.",
+      "If the outage runs past 30 minutes, shut down computers you don't need, to save any battery backup."]},
+    road: {title: "Car Breakdown / Accident", steps: [
+      "Pull fully onto the shoulder and turn on the hazard lights.",
+      "If traffic is fast and close, stay in the car with seatbelts on.",
+      "Take photos of the damage. Clean them with the photo cleaner (TOOLS tab) before sharing them anywhere.",
+      ROBIN.roadside ? `Call roadside assistance (${ROBIN.roadside}), or 911 if anyone is hurt.`
+                     : "Call 911 if anyone is hurt. Roadside assistance: the number is on your insurance card (not saved in Robin yet)."]},
+    hurricane: {title: "Hurricane Coming", steps: [
+      "Follow evacuation orders from local officials. If you're told to leave, leave early.",
+      "In a mobile home or anywhere that floods, move to a sturdier shelter before the storm arrives.",
+      "Before it hits: charge phones and power banks, fill the car's tank, and pack water, medicines and important papers.",
+      "Never drive or walk through flood water. Turn around, don't drown.",
+      "After it passes, stay put until officials say it's safe, and keep away from downed power lines."]},
+    weather: {title: "Tornado / Severe Storm Warning", steps: [
+      "Move everyone to the inside hallway or bathroom on the lowest floor, away from outside walls and glass.",
+      "Bring sturdy shoes, flashlights, bike helmets for the kids, and this phone.",
+      "Listen to NOAA Weather Radio for the storm track (frequencies on the Guides tab).",
+      "Stay in shelter until the warning officially ends."]},
+    net: {title: "Home Internet / Wi-Fi Down", steps: [
+      "Look at the modem and router lights. Wait 60 seconds to see if the internet comes back.",
+      "Restart ONLY the ISP modem first: unplug it for 30 seconds, plug it back in, wait 2 minutes.",
+      "If home Wi-Fi works but the internet doesn't, Ice Box and Pi-hole keep working on the home network."]}
+  };
+}
+const TRIAGE_BUTTONS = [["power", "\u26A1 Power Out / Grid Down"], ["road", "\u{1F697} Car Breakdown / Accident"],
+                        ["weather", "\u{1F32A} Tornado / Severe Storm"], ["hurricane", "\u{1F300} Hurricane Coming"], ["net", "\u{1F4E1} Home Internet / Wi-Fi Down"]];
+function showTriage(key) {
+  const flow = triageFlows()[key];
+  $("triageTitle").textContent = flow.title;
+  $("triageStepsContainer").replaceChildren(...flow.steps.map((s, i) =>
+    el("div", {class: "step-check"}, el("input", {type: "checkbox", id: "ts-" + i}),
+       el("label", {for: "ts-" + i}, el("strong", {}, `Step ${i + 1}: `), s))));
+  $("triageStep1").classList.add("hidden");
+  $("triageStep2").classList.remove("hidden");
+}
+function resetTriage() { $("triageStep2").classList.add("hidden"); $("triageStep1").classList.remove("hidden"); }
+
+// ===== White light: keep the screen awake while it's open =====
+let wakeLock = null;
+async function toggleBeacon(show) {
+  $("beaconOverlay").classList.toggle("active", show);
+  if (show) {
+    try {
+      wakeLock = await navigator.wakeLock.request("screen");
+      $("wakeNote").textContent = "The screen will stay on while this is open.";
+    } catch (e) {
+      $("wakeNote").textContent = "This browser can't keep the screen on; tap it now and then so it doesn't dim.";
+    }
+  } else if (wakeLock) {
+    wakeLock.release().catch(() => {});
+    wakeLock = null;
+  }
+}
+
+// ===== Photo scrubber: scan, re-draw, then check the copy =====
+function metaRow(label, value, color) {
+  return el("tr", {}, el("td", {}, label), el("td", color ? {style: "color:" + color} : {}, value));
+}
+function setBadge(text, good) {
+  const b = $("exifBadge");
+  b.textContent = text;
+  b.className = "tag " + (good ? "good" : "alert");
+}
+async function handlePhoto(file) {
+  const table = $("metaTable"), dl = $("downloadCleanBtn"), prev = $("cleanPreview");
+  $("scrubberResults").classList.remove("hidden");
+  dl.classList.add("hidden"); prev.classList.add("hidden");
+  setBadge("CHECKING", false);
+  const before = scanMetadata(new Uint8Array(await file.arrayBuffer()));
+  const rows = [metaRow("File", `${file.name} (${(file.size / 1024).toFixed(1)} KB)`)];
+  before.findings.forEach(f => rows.push(metaRow("Found", f, "#fca5a5")));
+  if (!before.complete) rows.push(metaRow("Note", "Couldn't fully read this file's hidden details. Treat it as if it has your location.", "#fcd34d"));
+  else if (!before.findings.length) rows.push(metaRow("Found", "No hidden details found", "#6ee7b7"));
+  table.replaceChildren(...rows);
+
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    table.append(metaRow("Result", "Couldn't open this photo. If it's HEIC, set the camera to save JPEG.", "#fca5a5"));
+    setBadge("NOT CLEANED", false);
+  };
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    const canvas = el("canvas", {width: img.naturalWidth, height: img.naturalHeight});
+    canvas.getContext("2d").drawImage(img, 0, 0);
+    const want = cleanOutput(file.type);
+    canvas.toBlob(async blob => {
+      if (!blob) { table.append(metaRow("Result", "The phone couldn't make a copy.", "#fca5a5")); setBadge("NOT CLEANED", false); return; }
+      const after = scanMetadata(new Uint8Array(await blob.arrayBuffer()));
+      const out = cleanOutput(blob.type);       // the browser may fall back to PNG
+      if (after.findings.length) {
+        table.append(metaRow("Result", "The copy still has: " + after.findings.join(", ") + ". Don't share it.", "#fca5a5"));
+        setBadge("NOT CLEAN", false);
+        return;
+      }
+      const cleanUrl = URL.createObjectURL(blob);
+      table.append(metaRow("Result", `Clean copy checked: no hidden details found (${out.ext.toUpperCase()}, ${(blob.size / 1024).toFixed(1)} KB).`, "#6ee7b7"));
+      if (out.mime !== want.mime) table.append(metaRow("Note", "Saved as " + out.ext.toUpperCase() + "; this browser can't write " + want.ext.toUpperCase() + "."));
+      prev.src = cleanUrl; prev.classList.remove("hidden");
+      dl.href = cleanUrl;
+      dl.download = file.name.replace(/\.[^/.]+$/, "") + "_clean." + out.ext;
+      dl.classList.remove("hidden");
+      setBadge("CLEAN COPY READY", true);
+    }, want.mime, 0.92);
+  };
+  img.src = url;
+}
+
+// ===== Step 1: storage, Robin helper, SOS, spots, dashboard, tracks =====
+const STORE_KEY = /^robin\.[a-z0-9.]+$/.test(ROBIN.store || "") ? ROBIN.store : "robin.v1";   // each copy keeps its own data
+function readStore() { try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; } }
+let store = loadStore(readStore());
+if (store.details) ROBIN = store.details;
+else ROBIN = Object.assign({}, ROBIN_FALLBACK, ROBIN, {lead: Object.assign({title: "", who: "", alert: "", blood: "", rally: ""}, ROBIN.lead),
+  household: Object.assign({}, ROBIN_FALLBACK.household, ROBIN.household)});
+function saveStore(quiet) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); return true; }
+  catch (e) { if (!quiet) say("I couldn't save that: this phone's storage is full or blocked."); return false; }
+}
+// Apply a change, save it, and undo the change if the save fails, so the screen matches what's stored.
+function commit(apply, undo) {
+  apply();
+  if (saveStore()) return true;
+  undo();
+  return false;
+}
+
+// --- Robin the helper ---
+const TIPS = {
+  home: "Hi, I'm Robin! Hold the red button 3 seconds if you need help fast. Everything else is one tap.",
+  ice: "These are the family's emergency cards. Show them to a sitter or a first responder.",
+  map: "Tap Find My Location to see where you are and how far your safe places are.",
+  tools: "Power tools live here: a live GPS dashboard, tracks and spots, and the photo cleaner.",
+  guides: "Simple checklists for storms and travel. Tick them off as you go."
+};
+let tipTimer = null, currentTab = "home";
+function showTip(text, auto) {
+  $("tipText").textContent = text;
+  $("tipOff").classList.toggle("hidden", !!auto);
+  $("robinTip").classList.remove("hidden");
+  clearTimeout(tipTimer);
+  if (auto) tipTimer = setTimeout(hideTip, 6000);
+}
+function hideTip() { $("robinTip").classList.add("hidden"); }
+function say(text) { showTip(text, true); }
+function tipFor(tab, force) {
+  if (!TIPS[tab]) return;
+  if (!force && (store.tipsOff || store.tipsSeen[tab])) return;
+  showTip(TIPS[tab], false);
+  if (!force) { store.tipsSeen[tab] = true; saveStore(); }
+}
+function setTipsOff(off) {
+  store.tipsOff = off; saveStore();
+  $("tipsToggle").checked = !off;
+  if (off) hideTip();
+}
+function goTab(id) {
+  const btn = document.querySelector(`.nav-item[data-tab="${id}"]`);
+  if (btn) switchTab(id, btn);
+}
+
+// --- shared GPS and compass ---
+function fixFrom(p) {
+  const c = p.coords;
+  return {lat: c.latitude, lon: c.longitude, acc: c.accuracy, alt: c.altitude, altAcc: c.altitudeAccuracy,
+          speed: c.speed, heading: c.heading, time: p.timestamp};
+}
+function gpsErrorText(e) {
+  if (!navigator.geolocation || (e && e.code === 0)) return "This browser can't read the phone's location.";
+  return e && e.code === 1 ? "Location permission is off for this page. Turn it on in the browser settings."
+                           : "No GPS fix right now. Step outside or near a window and try again.";
+}
+function getFix(ok, fail) {
+  if (!navigator.geolocation) { fail({code: 0}); return; }
+  navigator.geolocation.getCurrentPosition(p => ok(fixFrom(p)), fail,
+    {enableHighAccuracy: true, timeout: 30000, maximumAge: 15000});
+}
+const compass = {heading: null, users: 0};
+function onOrient(e) {
+  let h = null;
+  if (typeof e.webkitCompassHeading === "number") h = e.webkitCompassHeading;
+  else if (e.absolute && typeof e.alpha === "number")
+    h = headingFromOrientation(e.alpha, (screen.orientation && screen.orientation.angle) || 0);
+  if (h === null) return;
+  compass.heading = smoothHeading(compass.heading, h, 0.25);
+  if (nav.open) updateNav();
+  if (dash.watch !== null) renderDash();
+}
+function startCompass() {
+  if (compass.users++ > 0) return;
+  if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function")
+    DeviceOrientationEvent.requestPermission().catch(() => {});
+  window.addEventListener("deviceorientationabsolute", onOrient);
+  window.addEventListener("deviceorientation", onOrient);
+}
+function stopCompass() {
+  if (--compass.users > 0) return;
+  compass.users = 0; compass.heading = null;
+  window.removeEventListener("deviceorientationabsolute", onOrient);
+  window.removeEventListener("deviceorientation", onOrient);
+}
+const shortTime = t => new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+function distText(m) {
+  return m < 161 ? Math.round(m * 3.28084) + " ft" : (m / 1609.344).toFixed(m < 16093 ? 2 : 1) + " mi";
+}
+
+// --- Mark this spot / Lead me back ---
+function markSpot() {
+  say("Getting your location\u2026");
+  getFix(f => {
+    const spot = {name: `Spot ${store.spots.length + 1} \u00B7 ${shortTime(f.time)}`,
+                  lat: f.lat, lon: f.lon, acc: Math.round(f.acc), time: f.time};
+    if (!commit(() => store.spots.push(spot), () => store.spots.pop())) return;
+    renderSpots();
+    say(f.acc > 50 ? `Marked, but the fix is rough (\u00B1${Math.round(f.acc)} m). Step outside and mark again for a better one.`
+                   : "Marked! Tap Lead me back anytime and I'll point the way.");
+  }, e => say(gpsErrorText(e)));
+}
+const nav = {open: false, watch: null, fix: null, idx: 0, angle: null, target: null};
+function openNav(idx) {
+  if (!store.spots.length) { say("Mark a spot first, then I can lead you back to it."); return; }
+  nav.idx = Number.isInteger(idx) ? idx : store.spots.length - 1;
+  nav.target = null;
+  $("navPick").classList.remove("hidden");
+  $("navSay").textContent = "Follow the arrow. I'll count down the distance.";
+  $("navArrow").classList.remove("hidden");
+  $("navPick").replaceChildren(...store.spots.map((s, i) => el("option", {value: String(i)}, s.name)));
+  $("navPick").value = String(nav.idx);
+  nav.open = true; nav.fix = null; nav.angle = null;
+  $("navOverlay").classList.add("active");
+  startCompass();
+  if (navigator.geolocation)
+    nav.watch = navigator.geolocation.watchPosition(p => { nav.fix = fixFrom(p); updateNav(); },
+      e => { $("navSource").textContent = gpsErrorText(e); }, {enableHighAccuracy: true, maximumAge: 5000, timeout: 30000});
+  else $("navSource").textContent = gpsErrorText({code: 0});
+  updateNav();
+}
+function closeNav() {
+  nav.open = false; nav.target = null;
+  $("navPick").classList.remove("hidden");
+  $("navOverlay").classList.remove("active");
+  if (nav.watch !== null) navigator.geolocation.clearWatch(nav.watch);
+  nav.watch = null;
+  stopCompass();
+}
+function updateNav() {
+  const spot = nav.target || store.spots[nav.idx];
+  if (!spot) return;
+  if (!nav.fix) { $("navDist").textContent = "\u2014"; $("navDir").textContent = "Waiting for GPS\u2026"; return; }
+  const m = metersBetween(nav.fix, spot), b = bearingDeg(nav.fix, spot);
+  if (m <= Math.max(10, nav.fix.acc)) {
+    $("navDist").textContent = "You're there!";
+    $("navDir").textContent = `Within GPS accuracy (\u00B1${Math.round(nav.fix.acc)} m).`;
+    $("navSay").textContent = "Made it. Nice work.";
+    $("navArrow").classList.add("hidden");
+    return;
+  }
+  $("navDist").textContent = distText(m);
+  $("navDir").textContent = `Head ${cardinal(b)} (${Math.round(b)}\u00B0) \u00B7 GPS \u00B1${Math.round(nav.fix.acc)} m`;
+  let heading = compass.heading, source = "Using the compass. Hold the phone flat, top pointing ahead.";
+  if (heading === null && nav.fix.heading !== null && (nav.fix.speed || 0) > 0.5) {
+    heading = nav.fix.heading; source = "Using your walking direction. Keep moving for the arrow to update.";
+  }
+  const arrow = $("navArrow");
+  if (heading === null) {
+    arrow.classList.add("hidden");
+    $("navDir").classList.add("big");
+    $("navSource").textContent = "No compass reading yet, so no arrow. Head the way shown; the arrow appears once the compass works or you start walking.";
+    return;
+  }
+  arrow.classList.remove("hidden");
+  $("navDir").classList.remove("big");
+  const target = relativeArrow(b, heading);
+  nav.angle = nav.angle === null ? target : continuousAngle(nav.angle, target);
+  arrow.style.transform = `rotate(${nav.angle}deg)`;
+  $("navSource").textContent = source;
+}
+
+// --- Dashboard ---
+const dash = {watch: null, fix: null, tick: null};
+function renderDash() {
+  const f = dash.fix, h = compass.heading !== null ? compass.heading
+           : (f && f.heading !== null && (f.speed || 0) > 0.5 ? f.heading : null);
+  $("dashGrid").replaceChildren(
+    infoBox("Position", f ? formatCoord(f.lat, f.lon) : "\u2014"),
+    infoBox("Accuracy", f ? `\u00B1${Math.round(f.acc)} m` : "\u2014"),
+    infoBox("Altitude", f ? (f.alt !== null ? Math.round(f.alt * 3.28084) + " ft" : "Not given by this phone") : "\u2014"),
+    infoBox("Speed", f ? (f.speed !== null ? (f.speed * 2.23694).toFixed(1) + " mph" : "Not moving / not given") : "\u2014"),
+    infoBox("Heading", h !== null ? `${Math.round(h)}\u00B0 ${cardinal(h)}` : "\u2014"),
+    infoBox("Fix age", f ? Math.max(0, Math.round((Date.now() - f.time) / 1000)) + " s ago" : "\u2014"));
+}
+function startDash() {
+  if (!navigator.geolocation) { $("dashNote").textContent = gpsErrorText({code: 0}); return; }
+  dash.watch = navigator.geolocation.watchPosition(p => { dash.fix = fixFrom(p); renderDash(); },
+    e => { $("dashNote").textContent = gpsErrorText(e); }, {enableHighAccuracy: true, maximumAge: 0, timeout: 30000});
+  startCompass();
+  dash.tick = setInterval(renderDash, 1000);
+  $("dashLive").textContent = "\u25A0 Stop live GPS";
+}
+function stopDash() {
+  if (dash.watch === null) return;
+  navigator.geolocation.clearWatch(dash.watch);
+  dash.watch = null;
+  clearInterval(dash.tick);
+  stopCompass();
+  $("dashLive").textContent = "\u25B6 Start live GPS";
+}
+
+// --- Tracks ---
+let rec = null;
+async function keepAwake() { try { return await navigator.wakeLock.request("screen"); } catch (e) { return null; } }
+function renderTrackStatus() {
+  if (!rec) return;
+  $("trackStatus").textContent = `Recording \u00B7 ${trackMiles(rec.points).toFixed(2)} mi \u00B7 ` +
+    `${formatDuration(Date.now() - rec.start)} \u00B7 ${rec.points.length} points`;
+}
+async function startTrack() {
+  if (!navigator.geolocation) { say(gpsErrorText({code: 0})); return; }
+  rec = {points: [], start: Date.now(), watch: null, wake: null, tick: null, saved: Date.now()};
+  rec.watch = navigator.geolocation.watchPosition(p => {
+    const f = fixFrom(p);
+    if (!rec || f.acc > 100) return;
+    const last = rec.points[rec.points.length - 1];
+    if (rec.points.length < 5000 && shouldAddPoint(last, f, f.acc)) {
+      rec.points.push({lat: +f.lat.toFixed(6), lon: +f.lon.toFixed(6), t: f.time});
+      if (rec.points.length % 10 === 0 || Date.now() - rec.saved > 30000) checkpoint();
+    }
+    renderTrackStatus();
+  }, e => { $("trackStatus").textContent = gpsErrorText(e); }, {enableHighAccuracy: true, maximumAge: 5000, timeout: 60000});
+  rec.tick = setInterval(renderTrackStatus, 5000);
+  $("trackBtn").textContent = "\u25A0 Stop and save track";
+  renderTrackStatus();
+  say("Recording. Keep me open with the screen on.");
+  rec.wake = await keepAwake();
+}
+// Save the track in progress, so a tab reload doesn't lose it.
+function checkpoint() {
+  if (!rec) return;
+  store.recording = {start: rec.start, points: rec.points};
+  rec.saved = Date.now();
+  saveStore(true);
+}
+function stopTrack() {
+  navigator.geolocation.clearWatch(rec.watch);
+  clearInterval(rec.tick);
+  if (rec.wake) rec.wake.release().catch(() => {});
+  if (rec.points.length >= 2) {
+    const name = "Track \u00B7 " + new Date(rec.start).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
+    const track = {name, start: rec.start, end: Date.now(), points: rec.points};
+    if (commit(() => { store.tracks.push(track); store.recording = null; }, () => store.tracks.pop())) say("Track saved.");
+  } else { store.recording = null; saveStore(true); say("Not enough movement to save a track."); }
+  rec = null;
+  $("trackBtn").textContent = "\u25CF Start recording a track";
+  $("trackStatus").textContent = TRACK_NOTE;
+  renderTracks();
+}
+const TRACK_NOTE = "Keep Robin open with the screen on while recording: phones pause GPS for web pages when the screen is off.";
+
+// --- lists and GPX ---
+function mini(label, fn) { const b = el("button", {class: "mini"}, label); b.addEventListener("click", fn); return b; }
+function downloadText(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], {type}));
+  const a = el("a", {href: url, download: name});
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+const fileDate = () => new Date().toISOString().slice(0, 10);
+function renderSpots() {
+  if (!store.spots.length) { $("spotList").replaceChildren(el("div", {class: "muted"}, "No spots yet. Tap Mark this spot on HOME.")); return; }
+  $("spotList").replaceChildren(...store.spots.map((s, i) => el("div", {class: "list-row"},
+    el("div", {}, el("strong", {}, s.name), el("div", {class: "muted"}, `${formatCoord(s.lat, s.lon)} \u00B7 \u00B1${s.acc} m`)),
+    el("div", {class: "acts"},
+      mini("Lead me back", () => openNav(i)),
+      mini("Rename", () => {
+        const n = prompt("Name this spot", s.name), old = s.name;
+        if (n && n.trim()) { commit(() => { s.name = n.trim().slice(0, 60); }, () => { s.name = old; }); renderSpots(); }
+      }),
+      mini("Delete", () => {
+        if (confirm(`Delete "${s.name}"?`)) { commit(() => store.spots.splice(i, 1), () => store.spots.splice(i, 0, s)); renderSpots(); }
+      })))));
+}
+function renderTracks() {
+  if (!store.tracks.length) { $("trackList").replaceChildren(el("div", {class: "muted"}, "No tracks yet.")); return; }
+  $("trackList").replaceChildren(...store.tracks.map((t, i) => el("div", {class: "list-row"},
+    el("div", {}, el("strong", {}, t.name),
+       el("div", {class: "muted"}, `${trackMiles(t.points).toFixed(2)} mi \u00B7 ${formatDuration(t.end - t.start)} \u00B7 ${t.points.length} points`)),
+    el("div", {class: "acts"},
+      mini("GPX", () => downloadText(`robin-track-${i + 1}.gpx`, toGPX({tracks: [t]}), "application/gpx+xml")),
+      mini("Delete", () => {
+        if (confirm(`Delete "${t.name}"?`)) { commit(() => store.tracks.splice(i, 1), () => store.tracks.splice(i, 0, t)); renderTracks(); }
+      })))));
+}
+
+// --- SOS ---
+let sos = null, holdTimer = null;
+function holdStart(e) {
+  if (e.type === "keydown" && ((e.key !== "Enter" && e.key !== " ") || e.repeat)) return;
+  e.preventDefault();
+  if (holdTimer || sos) return;
+  $("sosHold").classList.add("holding");
+  holdTimer = setTimeout(() => { holdTimer = null; $("sosHold").classList.remove("holding"); startSOS(); }, 3000);
+}
+function holdCancel() {
+  if (!holdTimer) return;
+  clearTimeout(holdTimer); holdTimer = null;
+  $("sosHold").classList.remove("holding");
+  say("Keep holding for 3 seconds to start SOS.");
+}
+function sosContacts() { return (ROBIN.sos_contacts || []).filter(c => telHref(c.number)); }
+function updateSosText() {
+  if (!sos) return;
+  const f = sos.fix;
+  $("sosLoc").textContent = f ? `${formatCoord(f.lat, f.lon)} (\u00B1${Math.round(f.acc)} m)` : sos.locMsg;
+  const people = sosContacts();
+  $("sosSms").href = smsHref(people.map(c => c.number), sosMessage(f, new Date()));
+  $("sosSmsNote").textContent = people.length ? "Goes to: " + people.map(c => c.name || c.number).join(", ") + ". You tap send."
+    : "No SOS contacts saved yet, so you pick who to text. (Add them under ICE CARDS, Edit my details.)";
+}
+function stepFlash() {
+  if (!sos) return;
+  const lit = sos.idx % 2 === 0;
+  $("sosFlash").classList.toggle("lit", lit);
+  setTorch(lit);
+  if (sos.idx === 0 && navigator.vibrate) navigator.vibrate(sos.pattern);
+  sos.timer = setTimeout(() => { if (!sos) return; sos.idx = (sos.idx + 1) % sos.pattern.length; stepFlash(); }, sos.pattern[sos.idx]);
+}
+async function startSOS() {
+  if (sos) return;
+  sos = {pattern: morseSOS(250), idx: 0, timer: null, watch: null, wake: null, track: null, audio: null,
+         fix: null, locMsg: "Getting your location\u2026"};
+  hideTip();
+  $("panicModal").classList.remove("open");
+  $("sosOverlay").classList.add("active");
+  $("sosSay").textContent = "I'm with you. Text your location, and call 911 if anyone is hurt.";
+  $("sosNote").textContent = "The screen flashes SOS (slowly) and the phone vibrates.";
+  $("sosTorch").textContent = "\u{1F526} Blink flashlight";
+  $("sosSiren").textContent = "\u{1F50A} Siren: off";
+  updateSosText();
+  stepFlash();
+  if (navigator.geolocation)
+    sos.watch = navigator.geolocation.watchPosition(p => { if (sos) { sos.fix = fixFrom(p); updateSosText(); } },
+      e => { if (sos) { sos.locMsg = gpsErrorText(e); updateSosText(); } }, {enableHighAccuracy: true, maximumAge: 10000, timeout: 30000});
+  else { sos.locMsg = gpsErrorText({code: 0}); updateSosText(); }
+  meshSosStart();
+  const w = await keepAwake();
+  if (sos) sos.wake = w; else if (w) w.release().catch(() => {});
+}
+function setTorch(on) {
+  if (sos && sos.track) sos.track.applyConstraints({advanced: [{torch: on}]}).catch(() => {});
+}
+function stopTorch() {
+  if (sos && sos.track) { sos.track.stop(); sos.track = null; }
+}
+async function toggleTorch() {
+  if (!sos) return;
+  if (sos.torchBusy) return;
+  if (sos.track) { stopTorch(); $("sosTorch").textContent = "\u{1F526} Blink flashlight"; return; }
+  const mine = sos;
+  mine.torchBusy = true;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: "environment"}}});
+    const track = stream.getVideoTracks()[0];
+    const caps = track.getCapabilities ? track.getCapabilities() : {};
+    if (sos !== mine || !caps.torch) {
+      stream.getTracks().forEach(t => t.stop());
+      if (sos) $("sosNote").textContent = "This browser can't use the flashlight here; the screen flashes instead.";
+      return;
+    }
+    sos.track = track;
+    $("sosTorch").textContent = "\u{1F526} Flashlight: blinking";
+  } catch (e) {
+    if (sos) $("sosNote").textContent = "The flashlight needs camera permission. The screen still flashes.";
+  } finally {
+    mine.torchBusy = false;
+  }
+}
+function toggleSiren() {
+  if (!sos) return;
+  if (sos.audio) { sos.audio.close(); sos.audio = null; $("sosSiren").textContent = "\u{1F50A} Siren: off"; return; }
+  const ctx = makeSiren();
+  if (!ctx) { $("sosNote").textContent = "This browser can't play the siren."; return; }
+  sos.audio = ctx;
+  $("sosSiren").textContent = "\u{1F50A} Siren: ON";
+}
+function stopSOS() {
+  if (!sos) return;
+  meshSosStop();
+  clearTimeout(sos.timer);
+  setTorch(false); stopTorch();
+  if (navigator.vibrate) navigator.vibrate(0);
+  if (sos.audio) sos.audio.close();
+  if (sos.watch !== null) navigator.geolocation.clearWatch(sos.watch);
+  if (sos.wake) sos.wake.release().catch(() => {});
+  sos = null;
+  sendCancel();
+  $("sosFlash").classList.remove("lit");
+  $("sosOverlay").classList.remove("active");
+  say("SOS stopped. I'm still here if you need me.");
+}
+
+function wireStep1() {
+  $("tipsToggle").checked = !store.tipsOff;
+  $("tipOk").addEventListener("click", hideTip);
+  $("tipOff").addEventListener("click", () => setTipsOff(true));
+  $("tipsToggle").addEventListener("change", e => setTipsOff(!e.target.checked));
+  $("robinBadge").addEventListener("click", () => tipFor(currentTab, true));
+  const hold = $("sosHold");
+  hold.addEventListener("pointerdown", holdStart);
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => hold.addEventListener(ev, holdCancel));
+  hold.addEventListener("keydown", holdStart);
+  hold.addEventListener("keyup", holdCancel);
+  hold.addEventListener("contextmenu", e => e.preventDefault());
+  $("sosStop").addEventListener("click", stopSOS);
+  $("sosTorch").addEventListener("click", toggleTorch);
+  $("sosSiren").addEventListener("click", toggleSiren);
+  $("homeHelp").addEventListener("click", () => $("panicBtn").click());
+  $("homeMark").addEventListener("click", markSpot);
+  $("homeBack").addEventListener("click", () => openNav());
+  $("homeFind").addEventListener("click", () => { goTab("map"); getDeviceGPS(); });
+  $("homeTools").addEventListener("click", () => goTab("tools"));
+  $("navClose").addEventListener("click", closeNav);
+  $("navPick").addEventListener("change", e => { nav.idx = Number(e.target.value); updateNav(); });
+  $("dashLive").addEventListener("click", () => dash.watch === null ? startDash() : stopDash());
+  $("trackBtn").addEventListener("click", () => rec ? stopTrack() : startTrack());
+  $("gpxAll").addEventListener("click", () => {
+    if (!store.spots.length && !store.tracks.length) { say("Nothing saved yet to export."); return; }
+    downloadText(`robin-${fileDate()}.gpx`, toGPX(store), "application/gpx+xml");
+  });
+  document.addEventListener("visibilitychange", async () => {
+    if (document.visibilityState !== "visible") return;
+    if (sos) sos.wake = await keepAwake();
+    if (rec) rec.wake = await keepAwake();
+  });
+  const recovered = recoverTrack(store);
+  if (recovered) saveStore(true);
+  renderSpots(); renderTracks(); renderDash();
+  tipFor("home");
+  if (recovered) say("I found a track that was cut off and saved it in TOOLS.");
+}
+
+// ===== Wire everything up =====
+// ==================== Step 2: Meshtastic radio over Web Bluetooth ====================
+const MESH_SVC = "6ba1b218-15a8-461f-9fa8-5dcae273eafd";
+const MESH_TO = "f75c76d2-129e-4dad-a1dd-7866124401e7";
+const MESH_FROM = "2c55e69e-4993-11ed-b878-0242ac120002";
+const MESH_NUM = "ed9da18c-a800-4f66-a670-aa7547e34453";
+const radio = {state: "off", device: null, to: null, from: null, num: null, st: newMesh(), error: "",
+  writing: Promise.resolve(), draining: false, again: false, wanted: false, retry: null};
+const meshFrameHooks = [];
+function onMesh() { if (typeof renderRadio === "function") renderRadio(); }
+function nowSec() { return Math.floor(Date.now() / 1000); }
+function newPacketId() { return (Math.floor(Math.random() * 0xFFFFFFFE) + 1) >>> 0; }
+function hasBluetooth() { return !!(navigator.bluetooth && navigator.bluetooth.requestDevice); }
+function connectErrorText(e) {
+  const n = e && e.name;
+  if (n === "NotFoundError" && /cancel/i.test(e.message || "")) return "No radio picked.";
+  if (n === "NotFoundError") return "No Meshtastic radio found nearby. Is it switched on with Bluetooth enabled?";
+  if (n === "SecurityError" || n === "NotAllowedError") return "Bluetooth is blocked for this page. Allow it in Chrome's site settings.";
+  return "Couldn't reach the radio. If the Meshtastic app is connected to it, open the app and tap Disconnect (just closing the app isn't enough), then try again.";
+}
+async function radioConnect(pick) {
+  if (!hasBluetooth()) { radio.error = "Radio needs Chrome on Android."; onMesh(); return false; }
+  if (radio.state === "connecting") return false;
+  const was = radio.state;
+  radio.state = "connecting"; onMesh();
+  try {
+    let dev = radio.device;
+    if (!dev && navigator.bluetooth.getDevices) dev = (await navigator.bluetooth.getDevices())[0] || null;
+    if (!dev && pick) dev = await navigator.bluetooth.requestDevice({filters: [{services: [MESH_SVC]}]});
+    if (!dev) { radio.state = "off"; onMesh(); return false; }
+    if (radio.device !== dev) { dev.addEventListener("gattserverdisconnected", onRadioLost); radio.device = dev; }
+    const svc = await (await dev.gatt.connect()).getPrimaryService(MESH_SVC);
+    radio.to = await svc.getCharacteristic(MESH_TO);
+    radio.from = await svc.getCharacteristic(MESH_FROM);
+    radio.num = await svc.getCharacteristic(MESH_NUM);
+    await radio.num.startNotifications();
+    radio.num.addEventListener("characteristicvaluechanged", () => drain());
+    radio.st.ready = false;
+    radio.writing = Promise.resolve();
+    await radioSend(encodeWantConfig(newPacketId()));
+    await drain();
+    if (!dev.gatt.connected || radio.state !== "connecting" || !radio.st.ready)
+      throw new DOMException("The radio dropped while connecting.", "NetworkError");
+    radio.state = "on"; radio.wanted = true; radio.error = "";
+    clearTimeout(radio.retry); radio.retry = null;
+    onMesh();
+    radioBackOn();
+    return true;
+  } catch (e) {
+    radio.state = was === "lost" || radio.wanted ? "lost" : "off";
+    radio.error = connectErrorText(e);
+    if (radio.state === "lost") scheduleRetry();
+    onMesh();
+    return false;
+  }
+}
+function scheduleRetry() {
+  if (!radio.wanted || radio.retry) return;
+  radio.retry = setTimeout(() => { radio.retry = null; if (radio.state === "lost") radioConnect(false); }, 10000);
+}
+function onRadioLost() {
+  if (radio.state === "off") return;
+  radio.state = "lost"; radio.error = "Radio lost. Retrying every 10 seconds.";
+  scheduleRetry(); onMesh();
+}
+async function radioDisconnect() {
+  radio.wanted = false; clearTimeout(radio.retry); radio.retry = null;
+  radio.state = "off";
+  try { if (radio.device && radio.device.gatt.connected) radio.device.gatt.disconnect(); } catch (e) { /* already gone */ }
+  onMesh();
+}
+function radioSend(u8) {
+  const ch = radio.to;
+  const w = radio.writing.catch(() => {}).then(() => ch.writeValueWithResponse ? ch.writeValueWithResponse(u8) : ch.writeValue(u8));
+  radio.writing = w;
+  return w;
+}
+async function drain() {
+  if (radio.draining) { radio.again = true; return; }
+  radio.draining = true;
+  try {
+    for (let i = 0; i < 500; i++) {
+      const v = await radio.from.readValue();
+      if (!v || v.byteLength === 0) break;
+      let fr = null;
+      try { fr = decodeFromRadio(new Uint8Array(v.buffer, v.byteOffset, v.byteLength)); meshApply(radio.st, fr, nowSec()); }
+      catch (e) { continue; /* one bad frame skips only itself */ }
+      for (const h of meshFrameHooks) { try { h(fr); } catch (e) { /* a hook must never stop the read loop */ } }
+    }
+  } catch (e) { /* disconnect handler deals with it */ }
+  radio.draining = false;
+  if (radio.again) { radio.again = false; return drain(); }
+  onMesh();
+}
+// The radio drops a text that comes within 2 seconds of the last one (firmware 2.8.2), so texts wait their turn.
+const TEXT_GAP_MS = 2200;
+let textTurn = Promise.resolve(), lastTextMs = 0;
+function radioText(to, text) {
+  const id = newPacketId();
+  meshQueue(radio.st, {to, id, text}, nowSec());
+  onMesh();
+  const mine = textTurn.then(async () => {
+    const wait = lastTextMs + TEXT_GAP_MS - Date.now();
+    if (wait > 0) await new Promise(r => setTimeout(r, Math.min(wait, TEXT_GAP_MS)));
+    await sendTextNow(to, id, text);
+    lastTextMs = Date.now();
+    return id;
+  });
+  textTurn = mine.catch(() => {});
+  return mine;
+}
+async function sendTextNow(to, id, text) {
+  try { await radioSend(encodeTextPacket({to, id, text, wantAck: true})); }
+  catch (e) { radio.st.outbox[id].status = "failed"; if (radio.state === "on") onRadioLost(); }
+  onMesh();
+}
+async function radioPosition(to, fix) {
+  try { await radioSend(encodePositionPacket({to, id: newPacketId(), lat: fix.lat, lon: fix.lon, alt: fix.alt, time: nowSec()})); return true; }
+  catch (e) { if (radio.state === "on") onRadioLost(); return false; }
+}
+
+
+// ---- Step 2 UI: radio card, radio screen, check-ins, find partner, mesh SOS, incoming alarm ----
+const PRESET_NAMES = ["LONG_FAST", "LONG_SLOW", "VERY_LONG_SLOW", "MEDIUM_SLOW", "MEDIUM_FAST", "SHORT_SLOW", "SHORT_FAST",
+  "LONG_MODERATE", "SHORT_TURBO", "LONG_TURBO", "LITE_FAST", "LITE_SLOW", "NARROW_FAST", "NARROW_SLOW", "TINY_FAST", "TINY_SLOW", "MEDIUM_TURBO"];
+const radioUi = {open: false, fix: null, saveTimer: null};
+const alarm = {open: false, from: null, loc: null, noise: null, buzz: null};
+const cancelHeard = {};   // node -> when it last said "cancelled"
+const sosCalls = {};   // other people's open SOS calls: node -> time of the last one
+function meshCfg() {
+  const m = (ROBIN && ROBIN.mesh) || {};
+  const mine = radio.st.nodes[radio.st.myNode];
+  return {me: m.me || (mine && mine.user && mine.user.longName) || "Me", partner: m.partner || "your partner", partner_node: m.partner_node || ""};
+}
+function partnerNum() {
+  const cfg = meshCfg();
+  return partnerNode(radio.st, {partner: cfg.partner, partner_node: cfg.partner_node || store.mesh.partner || ""});
+}
+function setPartner(num) { store.mesh.partner = num; saveMeshNow(); renderRadio(); }
+// SOS, check-ins, "seen" and "cancelled" go to everyone on channel 0 (the family channel); chat goes to the partner.
+const FAMILY = BROADCAST;
+function isPrivate() { return !!(radio.st.channel0 && radio.st.channel0.priv); }
+function partnerTo() { const p = partnerNum(); return p === null ? BROADCAST : p; }
+function whoName(num) { return num === radio.st.myNode ? meshCfg().me : nodeLabel(radio.st.nodes[num] || {num}); }
+function tickText(id) {
+  const o = radio.st.outbox[id];
+  if (!o) return "";
+  if (o.to === BROADCAST) return {sending: "sending\u2026", sent: "\u2713 passed on by a radio", failed: "! no radio confirmed"}[o.status] || "";
+  return {sending: "sending\u2026", sent: "\u2713 sent", delivered: "\u2713\u2713 delivered", failed: "! not delivered"}[o.status] || "";
+}
+function renderRadio() {
+  const cfg = meshCfg(), on = radio.state === "on";
+  $("radioFind").textContent = "\u{1F4CD} Find " + cfg.partner;
+  $("radioDot").className = "radio-dot " + radio.state;
+  if (!hasBluetooth()) {
+    $("radioStatus").textContent = "Radio needs Chrome on Android (Bluetooth). Everything else in Robin still works.";
+    ["radioConnect", "radioCheckins", "radioActions", "radioErr", "radioWarn"].forEach(id => $(id).classList.add("hidden"));
+    return;
+  }
+  const pn = partnerNum(), node = pn === null ? null : radio.st.nodes[pn];
+  const heard = node && node.lastHeard ? "heard " + agoText(Math.max(0, nowSec() - node.lastHeard)) : "not heard yet";
+  $("radioStatus").textContent = {off: "Not connected", connecting: "Connecting\u2026", lost: "Radio lost, retrying\u2026",
+    on: `Connected \u00B7 ${cfg.partner} ${heard}`}[radio.state];
+  $("radioConnect").classList.toggle("hidden", on || radio.state === "connecting");
+  $("radioConnect").textContent = radio.state === "lost" ? "Reconnect" : "Connect radio";
+  $("radioErr").textContent = radio.error;
+  $("radioErr").classList.toggle("hidden", on || !radio.error);
+  const warns = on ? settingsWarnings(radio.st, cfg.partner) : [];
+  $("radioWarn").textContent = warns.join(" ");
+  $("radioWarn").classList.toggle("hidden", !warns.length);
+  document.querySelectorAll("#radioCheckins button").forEach(b => { b.disabled = !on; });
+  if (radioUi.open) renderRadioScreen();
+  if (sos) updateMeshLine();
+  if (alarm.open) renderAlarmSeen();
+  if (nav.open && nav.target && nav.target.node) {
+    const n = radio.st.nodes[nav.target.node];
+    if (n && n.position) { nav.target.lat = n.position.lat; nav.target.lon = n.position.lon; updateNav(); }
+  }
+  saveMeshSoon();
+}
+function renderRadioScreen() {
+  const cfg = meshCfg(), st = radio.st, pn = partnerNum();
+  $("chatWho").textContent = cfg.partner;
+  const msgs = st.messages.filter(m => pn === null || m.from === pn || m.to === pn || m.to === BROADCAST).slice(-50);
+  $("chatList").replaceChildren(...(msgs.length ? msgs.map(m => el("div", {class: "chat-row" + (m.mine ? " mine" : "")},
+    el("div", {class: "chat-meta"}, (m.mine ? cfg.me : whoName(m.from)) + " \u00B7 " + asciiTime(new Date(m.time * 1000)) + (m.to === BROADCAST ? " \u00B7 everyone" : "")),
+    el("div", {class: "chat-text"}, m.text),
+    m.mine ? el("div", {class: "chat-tick"}, tickText(m.id)) : null)) : [el("p", {class: "note"}, "No messages yet. Say hi!")]));
+  $("chatList").scrollTop = $("chatList").scrollHeight;
+  const people = Object.values(st.nodes).filter(n => n.num !== st.myNode).sort((a, b) => b.lastHeard - a.lastHeard);
+  $("peopleList").replaceChildren(...(people.length ? people.map(n => {
+    const bits = [];
+    if (radioUi.fix && n.position) bits.push(distText(metersBetween(radioUi.fix, n.position)) + " " + cardinal(bearingDeg(radioUi.fix, n.position)));
+    bits.push(n.lastHeard ? "heard " + agoText(Math.max(0, nowSec() - n.lastHeard)) : "not heard yet");
+    if (n.metrics && n.metrics.battery != null) bits.push("\u{1F50B} " + n.metrics.battery + "%");
+    if (n.snr != null) bits.push("SNR " + n.snr.toFixed(1));
+    if (n.rssi != null) bits.push("RSSI " + n.rssi + " dBm");
+    if (n.hopsAway != null) bits.push(n.hopsAway + (n.hopsAway === 1 ? " hop" : " hops"));
+    let pick = null;
+    if (n.num !== pn) { pick = el("button", {class: "btn btn-outline small-btn pick-btn"}, "This is " + meshCfg().partner); pick.addEventListener("click", () => setPartner(n.num)); }
+    return el("div", {class: "person"}, el("strong", {}, nodeLabel(n) + (n.num === pn ? " \u2605" : "")), el("div", {class: "muted"}, bits.join(" \u00B7 ")), pick);
+  }) : [el("p", {class: "note"}, "No other radios heard yet.")]));
+  const me = st.nodes[st.myNode] || {}, mm = me.metrics || {}, l = st.lora;
+  $("radioInfo").replaceChildren(
+    infoBox("Radio battery", mm.battery != null ? mm.battery + "%" : "\u2014"),
+    infoBox("Firmware", st.firmware || "\u2014"),
+    infoBox("Region", l ? (l.region === 1 ? "US" : "code " + l.region) : "\u2014"),
+    infoBox("Preset", l ? (l.usePreset ? (PRESET_NAMES[l.preset] || "preset " + l.preset) : "custom") : "\u2014"),
+    infoBox("Channel busy", mm.chUtil != null ? mm.chUtil.toFixed(1) + "%" : "\u2014"),
+    infoBox("Radios heard", String(people.length)));
+  const warns = radio.state === "on" ? settingsWarnings(st, cfg.partner) : [];
+  $("radioScreenWarn").textContent = warns.join(" ");
+  $("radioScreenWarn").classList.toggle("hidden", !warns.length);
+  $("radioDisconnect").classList.toggle("hidden", radio.state === "off");
+}
+function openRadioScreen() {
+  radioUi.open = true;
+  $("radioOverlay").classList.add("active");
+  getFix(f => { radioUi.fix = f; if (radioUi.open) renderRadioScreen(); }, () => {});
+  renderRadioScreen();
+}
+function closeRadioScreen() { radioUi.open = false; $("radioOverlay").classList.remove("active"); saveMeshNow(); }
+function sendChat() {
+  const v = $("chatInput").value.trim();
+  if (!v) return;
+  if (new TextEncoder().encode(v).length > 200) { $("radioSay").textContent = "That's too long for the radio. Keep it under 200 letters."; return; }
+  if (radio.state !== "on") { $("radioSay").textContent = "Connect the radio first, then send."; return; }
+  radioText(partnerTo(), v);
+  $("chatInput").value = "";
+}
+function sendCheckin(i) {
+  if (radio.state !== "on") { say("Connect the radio first."); return; }
+  const go = f => {
+    radioText(FAMILY, checkinText(i, f));
+    say(`Sent to ${isPrivate() ? "the family channel" : "everyone on channel 0"}: ${CHECKINS[i]}`);
+  };
+  getFix(go, () => go(null));
+}
+function findPartner() {
+  const cfg = meshCfg(), pn = partnerNum(), node = pn === null ? null : radio.st.nodes[pn];
+  if (!node || !node.position) {
+    say(`I don't have ${cfg.partner}'s location yet` + (node && node.lastHeard ? ` (radio heard ${agoText(Math.max(0, nowSec() - node.lastHeard))})` : "") +
+      ". Their radio shares it every so often; try again in a bit.");
+    return;
+  }
+  openNavTo({name: cfg.partner, lat: node.position.lat, lon: node.position.lon, time: node.position.time || node.lastHeard, node: pn});
+}
+function openNavTo(target) {
+  nav.target = target; nav.open = true; nav.fix = null; nav.angle = null;
+  $("navPick").classList.add("hidden");
+  $("navSay").textContent = `Follow the arrow to ${target.name}.` + (target.time ? ` Location from ${agoText(Math.max(0, nowSec() - target.time))}.` : "");
+  $("navArrow").classList.remove("hidden");
+  $("navOverlay").classList.add("active");
+  startCompass();
+  if (navigator.geolocation)
+    nav.watch = navigator.geolocation.watchPosition(p => { nav.fix = fixFrom(p); updateNav(); },
+      e => { $("navSource").textContent = gpsErrorText(e); }, {enableHighAccuracy: true, maximumAge: 5000, timeout: 30000});
+  else $("navSource").textContent = gpsErrorText({code: 0});
+  updateNav();
+}
+// mesh SOS (sender side)
+function meshSosStart() {
+  if (!sos) return;
+  cancel.left = 0; clearTimeout(cancel.timer);   // an old "cancelled" must not follow a new SOS
+  sos.mesh = {startedMs: Date.now(), lastSentMs: null, passedOn: false, seen: false, seenBy: "", ids: [], any: false, busy: false};
+  sos.meshTimer = setInterval(meshSosTick, 5000);
+  $("sosReply").textContent = "";
+  meshSosTick();
+}
+async function meshSosTick() {
+  const s = sos;
+  if (!s || !s.mesh) return;
+  const m = s.mesh;
+  updateMeshLine();
+  if (radio.state !== "on" || m.busy) return;
+  m.refused = sosRefused(m);
+  const kind = sosDue(m, Date.now());
+  if (!kind) return;
+  m.busy = true; m.lastSentMs = Date.now();
+  try {
+    if (kind === "sos") {
+      m.any = true;   // before the write: an instant STOP must still cancel
+      const id = await radioText(FAMILY, meshSosText(s.fix, new Date(), meshCfg().me));
+      m.ids.push(id);
+      if (radio.st.outbox[id].status === "failed") m.lastSentMs = null;   // resend as soon as the radio is back
+    }
+    // never a position in place of an SOS text that didn't reach the radio: it would look like all is well
+    if (s.fix && sos === s && radio.state === "on") await radioPosition(FAMILY, s.fix);
+  } finally { m.busy = false; }
+  updateMeshLine();
+}
+// The radio turned the last SOS down itself (5 = it went out, but no other radio repeated it: that's not a refusal).
+function sosRefused(m) {
+  const o = m.ids.length ? radio.st.outbox[m.ids[m.ids.length - 1]] : null;
+  return !!(o && o.status === "failed" && o.err && o.err !== 5);
+}
+function updateMeshLine() {
+  if (!sos || !sos.mesh) return;
+  const m = sos.mesh, who = isPrivate() ? "the family channel" : "everyone on channel 0";
+  if (m.ids.some(id => radio.st.outbox[id] && radio.st.outbox[id].status === "sent")) m.passedOn = true;
+  let t;
+  if (radio.state !== "on" && !radio.wanted) t = "Radio: not connected. Connect it on HOME to also send SOS over the mesh.";
+  else if (radio.state !== "on") t = "Radio lost, retrying\u2026 I'll resend the SOS when it's back.";
+  else if (m.seen) t = `${m.seenBy} saw it. Sending your position every 2 minutes.`;
+  else if (sosRefused(m)) t = "Your radio refused the SOS. Trying again in a few seconds\u2026";
+  else if (m.passedOn) t = "Another radio picked up your SOS and repeated it (it can be your own second radio). No person has answered yet. Still sending every minute.";
+  else t = `Radio: sending SOS to ${who}\u2026 repeating every minute until someone answers.`;
+  $("sosMesh").textContent = t;
+}
+function meshSosStop() {
+  if (!sos || !sos.mesh) return;
+  clearInterval(sos.meshTimer);
+  if (!sos.mesh.any) return;
+  cancel.left = 3;   // stopSOS sends them once the SOS is closed
+}
+// "Cancelled" goes out three times, 15 seconds apart: nobody confirms it, and a missed one leaves the family looking.
+const cancel = {left: 0, timer: null, busy: false};
+async function sendCancel() {
+  clearTimeout(cancel.timer);
+  if (!cancel.left || cancel.busy || sos || radio.state !== "on") return;   // radioBackOn carries on when the radio is back
+  cancel.busy = true;
+  const id = await radioText(FAMILY, "SOS cancelled: I'm OK.");
+  cancel.busy = false;
+  const went = radio.st.outbox[id].status !== "failed";
+  if (went && cancel.left) cancel.left--;
+  if (cancel.left && !sos) cancel.timer = setTimeout(sendCancel, went ? 15000 : 3000);
+}
+function radioBackOn() {
+  sendCancel();
+  if (sos && sos.mesh && !sos.mesh.seen) { sos.mesh.lastSentMs = null; meshSosTick(); }
+}
+// incoming alarm (receiver side)
+function makeSiren() {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  const ctx = new Ctx(), osc = ctx.createOscillator(), lfo = ctx.createOscillator(), depth = ctx.createGain(), vol = ctx.createGain();
+  osc.type = "sawtooth"; osc.frequency.value = 900;
+  lfo.frequency.value = 0.5; depth.gain.value = 400; vol.gain.value = 0.5;
+  lfo.connect(depth); depth.connect(osc.frequency); osc.connect(vol); vol.connect(ctx.destination);
+  osc.start(); lfo.start();
+  return ctx;
+}
+function startAlarmNoise() {
+  stopAlarmNoise();
+  alarm.noise = makeSiren();
+  const buzz = () => { if (navigator.vibrate) navigator.vibrate([400, 200, 400]); };
+  buzz(); alarm.buzz = setInterval(buzz, 2000);
+}
+function stopAlarmNoise() {
+  if (alarm.noise) { alarm.noise.close(); alarm.noise = null; }
+  clearInterval(alarm.buzz); alarm.buzz = null;
+  if (navigator.vibrate) navigator.vibrate(0);
+}
+function openAlarm(from, text) {
+  const name = whoName(from), node = radio.st.nodes[from];
+  alarm.open = true; alarm.from = from; alarm.seenId = null;
+  alarm.loc = sosLocation(text) || (node && node.position) || null;
+  $("alarmTitle").textContent = "SOS FROM " + name.toUpperCase();
+  $("alarmSay").textContent = "Stay calm. See where they are, then tap I see it so they know you got it.";
+  $("alarmText").textContent = text;
+  $("alarmSeen").disabled = false; $("alarmSeen").textContent = "\u2714 I see it";
+  $("alarmLead").disabled = !alarm.loc;
+  const loc = alarm.loc;
+  $("alarmLoc").textContent = loc ? formatCoord(loc.lat, loc.lon) + " \u00B7 working out how far\u2026" : "No location in the message yet.";
+  if (loc) getFix(f => { if (alarm.loc === loc) $("alarmLoc").textContent = `${distText(metersBetween(f, loc))} ${cardinal(bearingDeg(f, loc))} of you \u00B7 ${formatCoord(loc.lat, loc.lon)}`; }, () => {});
+  if (radioUi.open) closeRadioScreen();
+  $("meshAlarm").classList.add("active");
+  startAlarmNoise();
+}
+function closeAlarm() { alarm.open = false; stopAlarmNoise(); $("meshAlarm").classList.remove("active"); }
+function alarmSeen() {
+  stopAlarmNoise();
+  const me = meshCfg().me;
+  alarm.seenId = null;
+  $("alarmSeen").disabled = true; $("alarmSeen").textContent = "Sending\u2026";
+  const send = async f => { alarm.seenId = await radioText(FAMILY, `SOS seen by ${me}.` + (f ? ` I'm at ${f.lat.toFixed(5)},${f.lon.toFixed(5)}.` : "")); renderAlarmSeen(); };
+  getFix(send, () => send(null));
+}
+function renderAlarmSeen() {
+  const o = alarm.seenId && radio.st.outbox[alarm.seenId];
+  if (!alarm.open || !o) return;
+  const b = $("alarmSeen");
+  b.textContent = {sending: "Sending\u2026", sent: "\u2714 Sent: a radio passed it on",
+    failed: "No radio confirmed it. Tap to send again"}[o.status] || "";
+  b.disabled = o.status !== "failed";
+}
+function alarmLead() {
+  if (!alarm.loc) return;
+  const name = whoName(alarm.from), loc = alarm.loc, from = alarm.from;
+  closeAlarm();
+  openNavTo({name, lat: loc.lat, lon: loc.lon, time: nowSec(), node: from === partnerNum() ? from : null});
+}
+meshFrameHooks.push(fr => {
+  if (!fr || fr.kind !== "packet" || fr.pkt.portnum !== PORT.TEXT || fr.pkt.from === radio.st.myNode) return;
+  const from = fr.pkt.from, text = new TextDecoder().decode(fr.pkt.payload), name = whoName(from);
+  if (isSosText(text)) { sosCalls[from] = Date.now(); openAlarm(from, text); return; }
+  if (isCancelText(text)) {
+    delete sosCalls[from];
+    const again = Date.now() - (cancelHeard[from] || 0) < 120000;
+    cancelHeard[from] = Date.now();
+    if (again && !(alarm.open && alarm.from === from)) return;   // it's sent three times; say it once
+  }
+  if (isCancelText(text) && alarm.open && alarm.from === from) {
+    stopAlarmNoise();
+    $("alarmSay").textContent = `${name} cancelled the SOS: they say they're OK.`;
+    $("alarmText").textContent = text;
+    return;
+  }
+  if (isSeenText(text) && sos && sos.mesh && seenCounts(fr.pkt, {myNode: radio.st.myNode, partner: partnerNum(), priv: isPrivate(), calls: sosCalls, nowMs: Date.now()})) {
+    sos.mesh.seen = true; sos.mesh.seenBy = seenName(text) || name; $("sosReply").textContent = `${name}: ${text}`; updateMeshLine(); return;
+  }
+  // the SOS screen covers everything else, so messages must show on it
+  if (sos) $("sosReply").textContent = `${name}: ${text}` + (isSeenText(text) && sos.mesh && !sos.mesh.seen ? " (Not confirmed as family, so I'm still sending.)" : "");
+  if (!radioUi.open && !alarm.open) { say(`${name}: ${text}`); if (navigator.vibrate) navigator.vibrate([100, 60, 100]); }
+});
+// keep the chat and last positions on the phone
+function saveMeshNow() {
+  clearTimeout(radioUi.saveTimer); radioUi.saveTimer = null;
+  const nodes = {};
+  Object.values(radio.st.nodes).sort((a, b) => b.lastHeard - a.lastHeard).slice(0, 50).forEach(n => {
+    nodes[n.num] = {num: n.num, user: n.user ? {longName: n.user.longName, shortName: n.user.shortName} : null,
+      position: n.position ? {lat: n.position.lat, lon: n.position.lon, time: n.position.time || 0} : null, lastHeard: n.lastHeard};
+  });
+  store.mesh = {messages: radio.st.messages.slice(-50).map(m => ({from: m.from, to: m.to, text: m.text, time: m.time, id: m.id || 0, mine: !!m.mine})), nodes,
+    partner: store.mesh.partner};
+  saveStore(true);
+}
+function saveMeshSoon() { if (!radioUi.saveTimer) radioUi.saveTimer = setTimeout(saveMeshNow, 500); }
+// ===== My details: the form, the welcome and backups =====
+function renderRadioNotes() {
+  $("radioGrid").replaceChildren(...(ROBIN.radio.length ? ROBIN.radio.map(r => infoBox(r.label, r)) : [el("p", {class: "note"}, "No radio notes yet. Add your channels under ICE CARDS, Edit my details.")]));
+}
+function renderWelcome() { $("welcome").classList.toggle("hidden", !!(store.welcomed || store.details || ROBIN.lead.title)); }
+const FACTS = [["d_alert", "lead", "alert", "Medical alert or allergies"], ["d_blood", "lead", "blood", "Blood type"], ["d_rally", "lead", "rally", "Where to meet in an emergency"],
+  ["d_clinic", "household", "clinic", "Doctor or clinic"], ["d_water", "household", "water", "Main water shutoff: where"], ["d_breaker", "household", "breaker", "Main breaker: where"]];
+const setup = {old: null, dirty: false, rows: {}};
+function field(id, label, value, type) {
+  return el("label", {class: "field"}, label, Object.assign(el("input", {type: type || "text", id, autocomplete: "off"}), {value: value || ""}));
+}
+function okBox(id, on) { return on ? el("label", {class: "field-ok"}, el("input", {type: "checkbox", id}), "I've checked this, it's right") : null; }
+function factField([id, group, key, label]) {
+  const f = setup.old[group][key];
+  return el("div", {}, field(id, label, f.text), okBox(id + "_ok", f.verify));
+}
+// Lists: each row is a set of inputs named <list>_<n>_<key>; removing a row just drops its inputs.
+const LISTS = {
+  contacts: {title: "Who gets your SOS text", add: "Add a person", cols: [["name", "Name"], ["number", "Phone number", "tel"]]},
+  places: {title: "Safe places", add: "Add a place", cols: [["name", "Name"], ["note", "Address or directions"], ["coords", "Location, like 12.345, -67.890 (optional)"]]},
+  radio: {title: "Radio notes", add: "Add a radio note", cols: [["label", "Channel or name"], ["text", "What it's for"]]}
+};
+function addRow(list, v) {
+  const n = setup.rows[list].next++, id = k => `${list}_${n}_${k}`, L = LISTS[list];
+  const row = el("div", {class: "setup-row"}, ...L.cols.map(([k, label, type]) => field(id(k), label, v[k], type)), okBox(id("ok"), v.verify));
+  if (list === "places") {
+    const here = el("button", {class: "btn btn-outline small-btn", type: "button"}, "Use where I am now");
+    here.addEventListener("click", () => { here.textContent = "Finding you\u2026"; getFix(f => { $(id("coords")).value = `${f.lat.toFixed(5)}, ${f.lon.toFixed(5)}`; setup.dirty = true; here.textContent = "Use where I am now"; },
+      e => { here.textContent = "Use where I am now"; $("setupMsg").textContent = gpsErrorText(e); }); });
+    row.append(here);
+  }
+  const rm = el("button", {class: "btn btn-outline small-btn", type: "button", id: id("remove")}, "Remove");
+  rm.addEventListener("click", () => { row.remove(); setup.rows[list].live = setup.rows[list].live.filter(x => x.n !== n); setup.dirty = true; });
+  row.append(rm);
+  setup.rows[list].live.push({n, old: v});
+  $(list + "Rows").append(row);
+}
+function openSetup() {
+  const d = setup.old = cleanDetails(ROBIN);
+  const head = t => el("h4", {class: "list-head"}, t), L = d.lead, H = d.household;
+  const facts = g => FACTS.filter(f => f[1] === g).map(factField);
+  const list = k => { const b = el("button", {class: "btn btn-outline", type: "button", id: k + "Add"}, "+ " + LISTS[k].add);
+    b.addEventListener("click", () => { addRow(k, {}); setup.dirty = true; }); return [head(LISTS[k].title), el("div", {id: k + "Rows"}), b]; };
+  $("setupForm").replaceChildren(
+    head("Your emergency card"), field("d_title", "Your name", L.title), field("d_who", "Anything a helper should know about you", L.who), ...facts("lead"),
+    ...list("contacts"),
+    head("Home"), ...facts("household"), field("d_poison", "Poison control number", H.poison, "tel"), field("d_roadside", "Roadside help number", d.roadside, "tel"),
+    ...list("places"),
+    head("Mesh radio (optional)"), field("d_me", "Your name on the radio", d.mesh.me), field("d_partner", "The person you check in with (their radio's name)", d.mesh.partner),
+    ...list("radio"));
+  for (const k of Object.keys(LISTS)) setup.rows[k] = {next: 0, live: []};
+  d.sos_contacts.forEach(c => addRow("contacts", c));
+  d.places.forEach(p => addRow("places", Object.assign({}, p, {coords: p.lat === null ? "" : `${p.lat}, ${p.lon}`})));
+  d.radio.forEach(r => addRow("radio", r));
+  $("setupMsg").textContent = "";
+  setup.dirty = false;
+  $("setupOverlay").classList.add("active");
+  $("setupOverlay").scrollTop = 0;
+}
+function closeSetup() { $("setupOverlay").classList.remove("active"); $("setupForm").replaceChildren(); }
+function readSetup() {
+  const val = id => $(id).value.trim(), old = setup.old, bad = [];
+  const ok = id => { const e = $(id); return !!e && e.checked; };
+  const d = {lead: {title: val("d_title"), who: val("d_who")}, household: {poison: val("d_poison")}, roadside: val("d_roadside"),
+    mesh: {me: val("d_me"), partner: val("d_partner"), partner_node: val("d_partner") === old.mesh.partner ? old.mesh.partner_node : ""}};
+  for (const [id, g, k] of FACTS) d[g][k] = mergeChecked(old[g][k], val(id), ok(id + "_ok"));
+  const rows = (k, fn) => setup.rows[k].live.map(r => fn(c => val(`${k}_${r.n}_${c}`), r.old, ok(`${k}_${r.n}_ok`)));
+  d.sos_contacts = rows("contacts", v => ({name: v("name"), number: v("number")}));
+  for (const c of d.sos_contacts) if ((c.name || c.number) && !telHref(c.number)) bad.push(`${c.name || c.number}: that phone number doesn't look right.`);
+  d.places = rows("places", (v, o, checked) => {
+    const at = parseCoords(v("coords")), same = v("name") === o.name && v("note") === o.note && v("coords") === (o.coords || "");
+    if (v("coords") && !at) bad.push(`${v("name") || "A place"}: the location needs two numbers, like 12.345, -67.890.`);
+    if (!v("name") && (v("note") || v("coords"))) bad.push("A place needs a name.");
+    return Object.assign({name: v("name"), note: v("note"), color: o.color || "--ice-cyan", lat: at && at.lat, lon: at && at.lon}, o.verify && same && !checked ? {verify: true} : {});
+  });
+  d.radio = rows("radio", (v, o, checked) => Object.assign({label: v("label")}, mergeChecked(o, v("text"), checked)));
+  return {details: cleanDetails(d), bad};
+}
+function applyDetails(d) {
+  ROBIN = d;
+  renderIce(); renderPlaces(); renderRadioNotes(); renderWelcome(); renderRadio(); updateSosText();
+}
+function saveDetails(d, spots, tracks) {
+  const was = {details: store.details, welcomed: store.welcomed, spots: store.spots, tracks: store.tracks};
+  const put = v => { for (const k of Object.keys(v)) if (v[k] === undefined) delete store[k]; else store[k] = v[k]; };
+  put({details: d, welcomed: true, spots: spots || store.spots, tracks: tracks || store.tracks});
+  if (!saveStore(true)) { put(was); $("setupMsg").textContent = "I couldn't save that: this phone's storage is full or blocked."; return false; }
+  applyDetails(d); renderSpots(); renderTracks();
+  return true;
+}
+async function loadBackup(file) {
+  const r = readBackup(await file.text());
+  if (!r.ok) { $("setupMsg").textContent = r.error; return; }
+  if (!confirm("Replace the details on this phone with the ones in this backup? Its spots and tracks are added to yours.")) return;
+  // the same spot or track isn't added twice
+  const join = (mine, more, key) => mine.concat(more.filter(m => !mine.some(x => key(x) === key(m))));
+  if (saveDetails(r.data.details, join(store.spots, r.data.spots, x => [x.lat, x.lon, x.time].join()), join(store.tracks, r.data.tracks, x => [x.start, x.end, x.points.length].join()))) {
+    closeSetup(); say("Backup loaded.");
+  }
+}
+function wireSetup() {
+  renderWelcome();
+  $("welcomeSetup").addEventListener("click", openSetup);
+  $("welcomeSkip").addEventListener("click", () => { store.welcomed = true; saveStore(true); renderWelcome(); say("No problem. It's under ICE CARDS, Edit my details, when you're ready."); });
+  $("editDetails").addEventListener("click", openSetup);
+  $("setupForm").addEventListener("input", () => { setup.dirty = true; });
+  $("setupCancel").addEventListener("click", () => { if (!setup.dirty || confirm("Close without saving?")) closeSetup(); });
+  $("setupSave").addEventListener("click", () => {
+    const r = readSetup();
+    if (r.bad.length) { $("setupMsg").textContent = r.bad[0]; return; }
+    if (saveDetails(r.details)) { closeSetup(); say("Saved on this phone."); }
+  });
+  $("backupSave").addEventListener("click", () => {
+    if (setup.dirty) { $("setupMsg").textContent = "Save your changes first, then make the backup."; return; }
+    downloadText(`robin-backup-${fileDate()}.json`, makeBackup(store, cleanDetails(ROBIN), new Date().toISOString()), "application/json");
+  });
+  $("backupLoad").addEventListener("click", () => $("backupFile").click());
+  $("backupFile").addEventListener("change", async e => { const f = e.target.files[0]; if (f) await loadBackup(f); e.target.value = ""; });
+}
+// Installed copy: sw.js keeps Robin on the phone, so it opens with no signal and with the home computer off.
+async function keepOnPhone() {
+  const line = $("robinSaved");
+  if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+  try {
+    await navigator.serviceWorker.register("sw.js");
+    await navigator.serviceWorker.ready;
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    line.textContent = "\u2713 Saved on this phone: opens with no signal.";
+  } catch (e) { line.textContent = "Not saved on this phone: needs the home link to open."; }
+}
+function wireStep2() {
+  radio.st.messages = store.mesh.messages.slice();
+  for (const n of Object.values(store.mesh.nodes)) Object.assign(meshNode(radio.st, n.num), n);
+  $("radioConnect").addEventListener("click", () => radioConnect(true));
+  CHECKINS.forEach((c, i) => $("checkin" + i).addEventListener("click", () => sendCheckin(i)));
+  $("radioFind").addEventListener("click", findPartner);
+  $("radioOpen").addEventListener("click", openRadioScreen);
+  $("radioClose").addEventListener("click", closeRadioScreen);
+  $("radioDisconnect").addEventListener("click", () => { radioDisconnect(); });
+  $("chatSend").addEventListener("click", sendChat);
+  $("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
+  $("alarmSeen").addEventListener("click", alarmSeen);
+  $("alarmLead").addEventListener("click", alarmLead);
+  $("alarmClose").addEventListener("click", closeAlarm);
+  renderRadio();
+  if (hasBluetooth() && navigator.bluetooth.getDevices) radioConnect(false);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const banner = $("scriptBlocked");
+  if (dataError) banner.replaceChildren(el("strong", {}, "Robin's details have a typo. "),
+    "Check the robin-data block (commas, quotes, braces). In an emergency ", el("a", {href: "tel:911"}, "call 911"), ".");
+  else banner.classList.add("hidden");
+  renderIce(); renderPlaces(); renderNet();
+  renderRadioNotes();
+  $("triageOptions").replaceChildren(...TRIAGE_BUTTONS.map(([key, label]) => {
+    const b = el("button", {class: "triage-option"}, el("span", {}, label), el("span", {}, "\u2192"));
+    b.addEventListener("click", () => showTriage(key));
+    return b;
+  }));
+  document.querySelectorAll(".nav-item").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab, b)));
+  $("sitterToggle").addEventListener("change", e => ["vault-records", "editDetails"].forEach(id => $(id).classList.toggle("hidden", e.target.checked)));
+  $("panicBtn").addEventListener("click", () => { resetTriage(); $("panicModal").classList.add("open"); });
+  $("panicClose").addEventListener("click", () => $("panicModal").classList.remove("open"));
+  $("triageBack").addEventListener("click", resetTriage);
+  $("beaconBtn").addEventListener("click", () => toggleBeacon(true));
+  $("beaconClose").addEventListener("click", () => toggleBeacon(false));
+  $("gpsBtn").addEventListener("click", getDeviceGPS);
+  $("dropZone").addEventListener("click", () => $("photoInput").click());
+  $("photoInput").addEventListener("change", e => { if (e.target.files[0]) handlePhoto(e.target.files[0]); });
+  wireStep1();
+  wireStep2();
+  wireSetup();
+  keepOnPhone();
+  window.addEventListener("online", renderNet);
+  window.addEventListener("offline", renderNet);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && $("beaconOverlay").classList.contains("active")) toggleBeacon(true);
+  });
+});
+</script>
+</body>
+</html>
