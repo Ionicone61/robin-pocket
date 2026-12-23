@@ -19,7 +19,7 @@
 - **With a Meshtastic radio:** one-tap check-ins, chat, an arrow to the other person's last position, and an SOS that repeats until someone answers.
 
 ## Set it up
-Open Robin in Chrome, then ⋮ → **Add to Home screen** → **Install**. Tap **Set up my details** and fill in what you want. You can change it later under **ICE CARDS → Edit my details**.
+Open **[Robin](https://ionicone61.github.io/robin-pocket/)** in Chrome, then ⋮ → **Add to Home screen** → **Install**. Tap **Set up my details** and fill in what you want. You can change it later under **ICE CARDS → Edit my details**.
 
 **Your details stay on your phone.** There's no account and no server. Moving phones? Save a backup in the old one and load it in the new one. The backup file isn't locked, so keep it somewhere safe.
 
