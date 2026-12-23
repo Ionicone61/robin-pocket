@@ -22,6 +22,7 @@ Open Robin in Chrome, then ⋮ → **Add to Home screen** → **Install**. Tap *
 ## What you need
 - **Any recent phone** for the cards, checklists, SOS text and GPS tools.
 - **Chrome on Android** for the radio. iPhone browsers can't use Bluetooth this way.
+- **A way to hear an SOS.** A locked phone may not sound the alarm until Robin is opened. Keep Robin on screen while you're listening for one, or turn on your radio's own buzzer in the Meshtastic app.
 - **Radios on the same region, preset and private channel.** Set those in the Meshtastic app; Robin never changes radio settings. On a public channel, strangers can read your SOS and check-ins, and Robin warns you.
 - It's made for the **United States**: it uses 911 and US Poison Control.
 

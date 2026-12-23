@@ -13,3 +13,11 @@ self.addEventListener("fetch", e => {
   const key = e.request.mode === "navigate" ? "./" : e.request;
   e.respondWith(caches.open(CACHE).then(c => c.match(key)).then(r => r || fetch(e.request)));
 });
+// Tapping an SOS alert brings Robin to the front.
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({type: "window", includeUncontrolled: true}).then(cs => {
+    const mine = cs.find(c => c.url.startsWith(self.registration.scope));
+    return mine ? mine.focus() : self.clients.openWindow("./");
+  }));
+});
