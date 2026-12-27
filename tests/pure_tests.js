@@ -562,5 +562,39 @@ t("loadStore: details and welcomed are kept, junk isn't", () => {
   eq([loadStore('{"details":{"lead":{"title":"Sam"}},"welcomed":true}').details.lead.title, loadStore('{"welcomed":true}').welcomed], ["Sam", true]);
   eq(["details" in loadStore('{"details":"x"}'), "welcomed" in loadStore("{}")], [false, false]);
 });
+// --- check my phone ---
+const allGood = os => Object.fromEntries(phoneQuestions(os).map(q => [q.id, "good"]));
+t("phone check: every question is complete and its id is used once, on both kinds of phone", () => {
+  for (const os of ["android", "ios"]) {
+    const qs = phoneQuestions(os); eq(new Set(qs.map(q => q.id)).size, qs.length); ok(qs.length >= 7 && qs.length <= 8, qs.length);
+    for (const q of qs) for (const k of ["ask", "how", "good", "bad", "title", "fix"]) ok(typeof q[k] === "string" && q[k].length > 1, os + " " + q.id + " " + k);
+  }
+});
+t("phone check: green only when everything was answered good", () => {
+  eq(phoneResult("android", allGood("android")).level, "green"); eq(phoneResult("ios", allGood("ios")).level, "green");
+  eq(phoneResult("android", {}).level, "yellow");
+  eq(phoneResult("android", {...allGood("android"), wifi: "unsure"}).level, "yellow");
+});
+t("phone check: worst first, and one red makes it red", () => {
+  const r = phoneResult("android", {...allGood("android"), update: "bad", control: "bad", wifi: "unsure"});
+  eq([r.level, r.issues.map(q => q.id), r.unsure.map(q => q.id), r.checked, r.total], ["red", ["control", "update"], ["wifi"], 7, 8]);
+});
+t("phone check: anything someone else could have planted carries the watched warning", () =>
+  eq(["android", "ios"].map(os => phoneQuestions(os).filter(q => q.watched).map(q => q.id)), [["apps", "control"], ["profile", "sharing"]]));
+t("phone check: status line, and it goes stale", () => {
+  const day = 86400000, c = {time: 0, os: "android", answers: allGood("android")};
+  eq([phoneStatus(null, 5), phoneStatus(c, 5), phoneStatus(c, day), phoneStatus(c, 29 * day), phoneStatus(c, 30 * day)],
+    ["Not checked yet", "Checked today: nothing found", "Checked yesterday: nothing found", "Checked 29 days ago: nothing found", "Checked 30 days ago. Time to check again."]);
+  eq(phoneStatus({...c, answers: {...c.answers, usb: "bad"}}, 5), "Checked today: 1 to fix");
+  eq(phoneStatus({...c, time: 99 * day}, 0), "Checked today: nothing found");
+});
+t("phone check: a saved check is kept, junk isn't, and backups leave it out", () => {
+  const st = loadStore(JSON.stringify({check: {time: 5, os: "ios", answers: {lock: "good", update: "maybe", nope: "bad"}}}));
+  eq(st.check, {time: 5, os: "ios", answers: {lock: "good"}});
+  for (const c of [null, [], "x", {time: "5", os: "ios", answers: {lock: "good"}}, {time: 5, os: "palm", answers: {lock: "good"}}, {time: 5, os: "ios"}, {time: 5, os: "ios", answers: {}}])
+    eq("check" in loadStore(JSON.stringify({check: c})), false);
+  ok(!/"check"/.test(makeBackup(st, cleanDetails({}), "x")));
+});
+t("phone check: iPhone and Android are told apart", () => eq(["Mozilla (iPhone; CPU)", "Mozilla (Linux; Android 16)", ""].map(phoneOs), ["ios", "android", "android"]));
 results.push(failed ? failed + " FAILED" : "ALL " + results.length + " PASSED");
 document.getElementById("out").textContent = results.join("\n");

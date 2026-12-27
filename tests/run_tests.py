@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Robin Pocket checks: pure JS tests in headless Chromium, static rules, CSP hashes.
 
-Usage: python3 -I run_tests.py [--only pure|static|csp|browser|mesh|setup]
+Usage: python3 -I run_tests.py [--only pure|static|csp|browser|mesh|setup|phone]
 """
 import base64, hashlib, html, json, pathlib, re, subprocess, sys, tempfile
 
@@ -42,7 +42,7 @@ def check_static(text):
         if bad in text:
             errs.append(f"static: forbidden text present: {bad!r}")
     for need in ['id="robinFace"', 'id="sosHold"', 'id="sosOverlay"', 'id="navOverlay"', 'id="dashLive"',
-                 'id="trackBtn"', 'rel="icon"', 'id="radioCard"', 'id="radioOverlay"', 'id="meshAlarm"', 'repeat(5, 1fr)', 'id="scriptBlocked"', 'type="application/json" id="robin-data"', "Follow evacuation orders"]:
+                 'id="trackBtn"', 'rel="icon"', 'id="radioCard"', 'id="radioOverlay"', 'id="meshAlarm"', 'id="phoneOverlay"', 'repeat(5, 1fr)', 'id="scriptBlocked"', 'type="application/json" id="robin-data"', "Follow evacuation orders"]:
         if need not in text:
             errs.append(f"static: missing {need!r}")
     if "Tornado / Hurricane" in text:
@@ -151,6 +151,23 @@ def check_setup(text):
     return errs
 
 
+def check_phone(text):
+    """Check my phone and the phone-trouble steps, loaded twice in one profile."""
+    errs, page = [], re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', "", with_data(text, EMPTY))
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+        t = pathlib.Path(d) / "robin.html"
+        for n in (1, 2):
+            i = page.index("<script>\n")
+            t.write_text(page[:i] + f"<script>window.__phone = {n};</script><script>{(HERE / 'phone_probe.js').read_text()}</script>" + page[i:])
+            r = subprocess.run(["chromium", "--headless=new", "--no-sandbox", "--disable-gpu", "--window-size=390,844",
+                                "--user-data-dir=" + d + "/prof", "--dump-dom", t.as_uri()], capture_output=True, text=True, timeout=60)
+            m = re.search(r'<pre id="phone">(.*?)</pre>', r.stdout, re.S)
+            for name, good, detail in json.loads(html.unescape(m[1])) if m else [[f"phone {n}: probe wrote no result", False, ""]]:
+                print(("ok   " if good else "FAIL ") + name + ("" if good else ": " + detail[:300]))
+                errs += [] if good else ["phone: " + name]
+    return errs
+
+
 def check_mesh(text):
     return run_mesh(text) + run_mesh(text, no_bt=True)
 
@@ -190,6 +207,8 @@ def main():
         errs += check_mesh(text)
     if only in (None, "setup"):
         errs += check_setup(text)
+    if only in (None, "phone"):
+        errs += check_phone(text)
     for e in errs:
         print("FAIL", e)
     print("RESULT:", "FAIL" if errs else "OK")

@@ -15,6 +15,7 @@
 - **Mark this spot / Lead me back:** an arrow and a distance to where you parked or camped.
 - **Emergency cards:** medical alert, contacts, water shutoff and breaker, with a sitter mode.
 - **Checklists** for storms, power cuts and breakdowns.
+- **Check my phone:** a few guided questions about your phone's safety settings, with the fix for each problem, and calm steps for a lost phone, a scam, a hacked account or a phone acting strangely. Robin asks; it can't look inside your phone. The iPhone questions haven't been tried on an iPhone yet.
 - **Tools:** live GPS dashboard, track recording with GPX export, and a photo cleaner that removes the location from pictures.
 - **With a Meshtastic radio:** one-tap check-ins, chat, an arrow to the other person's last position, and an SOS that repeats until someone answers.
 
